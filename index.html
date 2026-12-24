@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Final Çalışma Portalı · Algoritma, Ağ Sistemleri, Devreler</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-logo">F</div>
+        <div>
+          <div class="brand-title">Final Çalışma Portalı</div>
+          <div class="brand-sub">Algoritma · Ağ Sistemleri · Devreler</div>
+        </div>
+      </div>
+
+      <nav class="desktop-nav">
+        <button class="nav-btn active" data-nav="home" onclick="switchView('home')">🏠 Genel Bakış</button>
+        <button class="nav-btn" data-nav="summaries" onclick="switchView('summaries')">📖 Konu Özetleri</button>
+        <button class="nav-btn" data-nav="quiz" onclick="switchView('quiz')">✍️ Test & Sınav</button>
+        <button class="nav-btn" data-nav="notes" onclick="switchView('notes')">📝 Notlar & Kartlar</button>
+        <button class="nav-btn" data-nav="lab" onclick="switchView('lab')">⚡ Devre Lab</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" title="Tema Değiştir">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME / DASHBOARD -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-banner">
+        <div>
+          <h1>Final Hazırlık Merkezine Hoş Geldin 👋</h1>
+          <p>Üç dersin tüm sunumları, Python ders defteri ve 200 soruluk Ağ soru bankası tek ekranda.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="quickStartQuiz('all', 20)">🚀 Karışık 20 Soru Deneme</button>
+          <button class="btn" onclick="quickStartQuiz('wrong', 50)">🔁 Yanlışlarımı Çöz</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Çözülen Soru</div>
+          <div class="stat-val" id="statTotalSolved">0 / 330</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Genel Başarı</div>
+          <div class="stat-val" id="statAccuracy" style="color:var(--success)">%0</div>
+        </div>
+        <div class="stat-card" style="cursor:pointer" onclick="quickStartQuiz('wrong', 50)">
+          <div class="stat-label">Tekrar Edilecek Yanlışlar</div>
+          <div class="stat-val" id="statWrongCount" style="color:var(--danger)">0</div>
+        </div>
+        <div class="stat-card" style="cursor:pointer" onclick="quickStartQuiz('fav', 50)">
+          <div class="stat-label">Favori Sorularım ⭐</div>
+          <div class="stat-val" id="statFavCount" style="color:var(--devre)">0</div>
+        </div>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px">
+        <span style="font-size:0.82rem; color:var(--text-muted)">💡 İpucu: Bilgisayarda test çözerken A-B-C-D (veya 1-2-3-4) ve Sağ/Sol yön tuşlarını kullanabilirsin.</span>
+        <button class="btn btn-sm" onclick="resetProgress()">İstatistikleri Sıfırla</button>
+      </div>
+    </section>
+
+    <!-- SUMMARIES -->
+    <section id="view-summaries" class="view-section">
+      <div class="filter-bar">
+        <div class="pill-group" id="summaryCoursePills"></div>
+        <input type="search" id="summarySearch" class="search-input" placeholder="Özetlerde ara (ör. match-case, OSI, paralel, 10BASE2)..." />
+      </div>
+      <div id="summariesContainer"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="view-quiz" class="view-section">
+      <div id="quizSetupBox" class="quiz-setup-card">
+        <h2>✍️ Test ve Deneme Sınavı Oluştur</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:4px">Ders, alt konu, soru sayısı ve çalışma modunu seçerek hemen başla.</p>
+
+        <div class="setup-grid">
+          <div>
+            <label class="field-label" for="quizCourseSelect">Ders / Soru Havuzu</label>
+            <select id="quizCourseSelect" class="select-input">
+              <option value="ag">Bilgisayar Ağları (200 Orijinal Soru)</option>
+              <option value="algoritma">Algoritma ve Programlama (Python Sıfırdan + Yaprak 04 · 87 Soru)</option>
+              <option value="devre">Devreler ve Elektronik (Hafta 9–13 Tüm Sunumlar)</option>
+              <option value="all">Karışık Genel Final Denemesi (3 Ders)</option>
+              <option value="unsolved">Henüz Çözmediğim Sorular</option>
+              <option value="wrong">Sadece Yanlış Yaptığım Sorular</option>
+              <option value="fav">Favori Sorularım ⭐</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="quizTopicSelect">Alt Konu Filtresi</label>
+            <select id="quizTopicSelect" class="select-input"></select>
+          </div>
+
+          <div>
+            <label class="field-label" for="quizCountSelect">Soru Sayısı</label>
+            <select id="quizCountSelect" class="select-input">
+              <option value="10">10 Soru (Hızlı Pratik)</option>
+              <option value="20" selected>20 Soru (Standart Deneme)</option>
+              <option value="50">50 Soru (Kapsamlı Blok)</option>
+              <option value="999">Tüm Sorular</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="quizModeSelect">Çalışma Modu</label>
+            <select id="quizModeSelect" class="select-input">
+              <option value="learn" selected>Öğrenme Modu (Anında Doğru/Yanlış + Açıklama)</option>
+              <option value="exam">Sınav Modu (Sonuçta Karne Çıkar)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="quizOrderSelect">Soru Sıralaması</label>
+            <select id="quizOrderSelect" class="select-input">
+              <option value="random" selected>Karışık Sıra</option>
+              <option value="sequential">Numaraya Göre Sıralı (1, 2, 3...)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%; padding:13px" onclick="startQuizFromSetup()">Testi Başlat 🚀</button>
+      </div>
+
+      <div id="quizResultBox" style="display:none"></div>
+
+      <div id="quizRunnerBox" class="quiz-card" style="display:none">
+        <div class="quiz-topbar">
+          <div>
+            <span class="badge" id="quizTopicBadge">Ders</span>
+            <span style="font-weight:700; font-size:0.88rem; margin-left:8px" id="quizProgressLabel">Soru 1 / 20</span>
+          </div>
+          <div class="btn-row" style="align-items:center">
+            <span style="font-size:0.84rem; color:var(--text-muted)" id="quizTimer">⏱️ 00:00</span>
+            <button class="btn btn-sm" id="quizFavBtn" onclick="toggleCurrentFavorite()">☆ Favori</button>
+            <button class="btn btn-sm" onclick="saveQuestionToNotes()">📝 Nota Ekle</button>
+            <button class="btn btn-sm" onclick="backToQuizSetup()">✕ Çık</button>
+          </div>
+        </div>
+
+        <div class="q-question" id="quizQuestionText"></div>
+        <div class="options-list" id="quizOptionsList"></div>
+        <div class="explanation-box" id="quizExplanationBox" style="display:none"></div>
+
+        <div class="quiz-footer">
+          <button class="btn" id="prevQBtn" onclick="prevQuestion()">← Önceki</button>
+          <div class="btn-row">
+            <button class="btn" onclick="finishActiveQuiz()">Sınavı Bitir</button>
+            <button class="btn btn-primary" id="nextQBtn" onclick="nextOrFinishQuestion()">Sonraki Soru →</button>
+          </div>
+        </div>
+
+        <div class="q-palette" id="quizPalette"></div>
+      </div>
+    </section>
+
+    <!-- NOTES & FLASHCARDS -->
+    <section id="view-notes" class="view-section">
+      <div class="filter-bar">
+        <div class="pill-group" id="notesCoursePills"></div>
+        <div class="btn-row">
+          <button class="btn btn-sm" onclick="exportUserData()">⬇️ Yedek İndir (.json)</button>
+          <label class="btn btn-sm" style="cursor:pointer">
+            ⬆️ Yedek Yükle
+            <input type="file" accept=".json" style="display:none" onchange="importUserData(this)" />
+          </label>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:12px">🧠 Hızlı Ezber Kartları (Dokun & Çevir)</h3>
+      <div class="flashcards-grid" id="flashcardsGrid"></div>
+
+      <h3 style="margin-bottom:12px">📝 Kişisel Çalışma Notlarım</h3>
+      <div class="notes-layout">
+        <form class="note-form-card" onsubmit="addPersonalNote(event)">
+          <h4 style="margin-bottom:12px">Yeni Not Ekle</h4>
+          <div style="margin-bottom:10px">
+            <label class="field-label" for="noteCourse">Ders</label>
+            <select id="noteCourse" class="select-input">
+              <option value="algoritma">Algoritma ve Programlama</option>
+              <option value="ag">Bilgisayar Ağları</option>
+              <option value="devre">Devreler ve Elektronik</option>
+              <option value="genel">Genel Final Notu</option>
+            </select>
+          </div>
+          <div style="margin-bottom:10px">
+            <label class="field-label" for="noteTitle">Başlık</label>
+            <input id="noteTitle" class="text-input" placeholder="Örn: Subnetting blok kuralı" />
+          </div>
+          <div style="margin-bottom:12px">
+            <label class="field-label" for="noteBody">Not İçeriği</label>
+            <textarea id="noteBody" rows="5" class="textarea-input" placeholder="Önemli formül, kod veya hatırlatma..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Notu Kaydet 💾</button>
+        </form>
+
+        <div class="notes-list" id="personalNotesList"></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LAB -->
+    <section id="view-lab" class="view-section">
+      <div class="lab-grid">
+        <div class="lab-card">
+          <h3>🔌 Canlı Lojik Kapı Simülatörü (Hafta 11–13)</h3>
+          <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px">Giriş anahtarlarına (A, B, C) tıklayarak 0 ve 1 durumlarında kapı çıkışlarını canlı test et.</p>
+          <div class="switch-row">
+            <button class="bit-toggle on" id="bitA" onclick="toggleBit('A')">A = 1</button>
+            <button class="bit-toggle" id="bitB" onclick="toggleBit('B')">B = 0</button>
+            <button class="bit-toggle on" id="bitC" onclick="toggleBit('C')">C = 1</button>
+          </div>
+          <div class="gate-outputs" id="gateOutputs"></div>
+        </div>
+
+        <div class="lab-card">
+          <h3>⚡ Eşdeğer Direnç & Ohm Hesaplayıcı (Hafta 9–10)</h3>
+          <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px">Paralel veya seri bağlı dirençlerin eşdeğer direncini ve kol akımlarını doğrula (3. direnci boş bırakabilirsin).</p>
+          <div class="setup-grid" style="margin:12px 0">
+            <div>
+              <label class="field-label" for="circMode">Bağlantı Türü</label>
+              <select id="circMode" class="select-input" onchange="calcCircuit()">
+                <option value="parallel" selected>Paralel Devre</option>
+                <option value="series">Seri Devre</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="circV">Kaynak Gerilimi V (Volt)</label>
+              <input id="circV" type="number" step="any" value="24" class="text-input" oninput="calcCircuit()" />
+            </div>
+            <div>
+              <label class="field-label" for="circR1">R1 (Ω)</label>
+              <input id="circR1" type="number" step="any" value="6" class="text-input" oninput="calcCircuit()" />
+            </div>
+            <div>
+              <label class="field-label" for="circR2">R2 (Ω)</label>
+              <input id="circR2" type="number" step="any" value="8" class="text-input" oninput="calcCircuit()" />
+            </div>
+            <div>
+              <label class="field-label" for="circR3">R3 (Ω - Opsiyonel)</label>
+              <input id="circR3" type="number" step="any" value="12" class="text-input" oninput="calcCircuit()" />
+            </div>
+          </div>
+          <div class="calc-result" id="circResult"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-nav">
+    <button class="m-nav-btn active" data-nav="home" onclick="switchView('home')">
+      <span class="m-ico">🏠</span><span>Özet Ekran</span>
+    </button>
+    <button class="m-nav-btn" data-nav="summaries" onclick="switchView('summaries')">
+      <span class="m-ico">📖</span><span>Özetler</span>
+    </button>
+    <button class="m-nav-btn" data-nav="quiz" onclick="switchView('quiz')">
+      <span class="m-ico">✍️</span><span>Testler</span>
+    </button>
+    <button class="m-nav-btn" data-nav="notes" onclick="switchView('notes')">
+      <span class="m-ico">📝</span><span>Notlar</span>
+    </button>
+    <button class="m-nav-btn" data-nav="lab" onclick="switchView('lab')">
+      <span class="m-ico">⚡</span><span>Lab</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
