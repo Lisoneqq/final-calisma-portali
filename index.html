@@ -52,7 +52,7 @@
       <div class="stats-row">
         <div class="stat-card">
           <div class="stat-label">Çözülen Soru</div>
-          <div class="stat-val" id="statTotalSolved">0 / 330</div>
+          <div class="stat-val" id="statTotalSolved">0 / 420</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Genel Başarı</div>
@@ -71,7 +71,7 @@
       <div class="courses-grid" id="coursesGrid"></div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px">
-        <span style="font-size:0.82rem; color:var(--text-muted)">💡 İpucu: Bilgisayarda test çözerken A-B-C-D (veya 1-2-3-4) ve Sağ/Sol yön tuşlarını kullanabilirsin.</span>
+        <span style="font-size:0.82rem; color:var(--text-muted)">💡 İpucu: Bilgisayarda test çözerken A-B-C-D-E (veya 1-2-3-4-5) ve Sağ/Sol yön tuşlarını kullanabilirsin.</span>
         <button class="btn btn-sm" onclick="resetProgress()">İstatistikleri Sıfırla</button>
       </div>
     </section>
@@ -96,7 +96,7 @@
             <label class="field-label" for="quizCourseSelect">Ders / Soru Havuzu</label>
             <select id="quizCourseSelect" class="select-input">
               <option value="ag">Bilgisayar Ağları (200 Orijinal Soru)</option>
-              <option value="algoritma">Algoritma ve Programlama (Python Sıfırdan + Yaprak 04 · 87 Soru)</option>
+              <option value="algoritma">Algoritma ve Programlama (Python Sıfırdan + Final Çalışma Defteri · 177 Soru)</option>
               <option value="devre">Devreler ve Elektronik (Hafta 9–13 Tüm Sunumlar)</option>
               <option value="all">Karışık Genel Final Denemesi (3 Ders)</option>
               <option value="unsolved">Henüz Çözmediğim Sorular</option>
@@ -157,6 +157,7 @@
         </div>
 
         <div class="q-question" id="quizQuestionText"></div>
+        <div id="quizCodeBox" style="display:none"></div>
         <div class="options-list" id="quizOptionsList"></div>
         <div class="explanation-box" id="quizExplanationBox" style="display:none"></div>
 

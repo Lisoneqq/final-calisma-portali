@@ -3,12 +3,12 @@ window.STUDY_DATA = {
     {
       "id": "algoritma",
       "title": "Algoritma ve Programlama",
-      "subtitle": "Python En Baştan: Değişkenler, Operatörler, if-elif-else, for/while, match-case, Koleksiyonlar & Metotlar",
+      "subtitle": "Python En Baştan + Final Çalışma Defteri (Teorik & Uygulamalı): Değişkenler, Operatörler, if-elif-else, for/while, match-case, Listeler & Metotlar",
       "instructor": "Öğr. Gör. Hazal Sedef Erik · Tam Kapsam",
-      "badge": "87 Soru · Sıfırdan İleriye",
+      "badge": "177 Soru · Sıfırdan İleriye",
       "color": "#6366f1",
       "icon": "code",
-      "questionCount": 87
+      "questionCount": 177
     },
     {
       "id": "ag",
@@ -1741,6 +1741,1496 @@ window.STUDY_DATA = {
       },
       "answer": "B",
       "explanation": "strip().lower() ile girdiler standart hale getirilir; böylece boşluk girilmesi ('   ' -> '') yakalanır ve 'ADA' ile 'ada' aynı kayıt olarak kontrol edilir."
+    },
+    {
+      "id": "alg-88",
+      "num": 88,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Değişkenler, Veri Tipleri ve Girdi-Çıktı",
+      "question": "Programlamada değişkenlerin temel kullanım amacı nedir?",
+      "options": {
+        "A": "Programın çalışma hızını artırmak",
+        "B": "Verileri saklamak ve gerektiğinde kullanmak",
+        "C": "Programdaki hataları otomatik düzeltmek",
+        "D": "Döngülerin çalışmasını engellemek",
+        "E": "Programı sonlandırmak"
+      },
+      "answer": "B",
+      "explanation": "Değişkenler, program çalışma süresince verileri bellekte adlandırılmış alanlarda saklamak ve gerektiğinde tekrar kullanmak/güncellemek için kullanılır."
+    },
+    {
+      "id": "alg-89",
+      "num": 89,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Değişkenler, Veri Tipleri ve Girdi-Çıktı",
+      "question": "Python'un dinamik veri tipi özelliği ne anlama gelir?",
+      "options": {
+        "A": "Bütün değişkenlerin tam sayı olması",
+        "B": "Değişkenlerin değerlerinin değiştirilememesi",
+        "C": "Her değişkenin veri tipinin önceden belirtilmesi",
+        "D": "Değişkenin veri tipinin atanan değere göre belirlenmesi",
+        "E": "Değişkenlerin yalnızca metin saklayabilmesi"
+      },
+      "answer": "D",
+      "explanation": "Python dinamik tipli bir dildir: değişken oluştururken veri tipini önceden yazmak gerekmez; tip, atanan değere göre çalışma zamanında otomatik belirlenir."
+    },
+    {
+      "id": "alg-90",
+      "num": 90,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Değişkenler, Veri Tipleri ve Girdi-Çıktı",
+      "question": "Python'da tam sayıları temsil etmek için hangi veri tipi kullanılır?",
+      "options": {
+        "A": "int",
+        "B": "str",
+        "C": "float",
+        "D": "bool",
+        "E": "list"
+      },
+      "answer": "A",
+      "explanation": "Tam sayılar (ör. -5, 0, 85) Python'da int (integer) veri tipi ile temsil edilir."
+    },
+    {
+      "id": "alg-91",
+      "num": 91,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Değişkenler, Veri Tipleri ve Girdi-Çıktı",
+      "question": "True ve False değerlerini saklamak için hangi veri tipi kullanılır?",
+      "options": {
+        "A": "float",
+        "B": "int",
+        "C": "bool",
+        "D": "str",
+        "E": "tuple"
+      },
+      "answer": "C",
+      "explanation": "Mantıksal doğruluk değerleri olan True ve False, bool (boolean) veri tipindedir."
+    },
+    {
+      "id": "alg-92",
+      "num": 92,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Değişkenler, Veri Tipleri ve Girdi-Çıktı",
+      "question": "Python'da input() fonksiyonu kullanıcıdan aldığı veriyi varsayılan olarak hangi veri tipinde döndürür?",
+      "options": {
+        "A": "int",
+        "B": "float",
+        "C": "bool",
+        "D": "list",
+        "E": "str"
+      },
+      "answer": "E",
+      "explanation": "input() fonksiyonu kullanıcı sayı girse bile her zaman str (metin) veri tipinde değer döndürür; sayısal işlem için int() veya float() ile dönüştürülmelidir."
+    },
+    {
+      "id": "alg-93",
+      "num": 93,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Değişkenler, Veri Tipleri ve Girdi-Çıktı",
+      "question": "print() fonksiyonunun temel görevi nedir?",
+      "options": {
+        "A": "Kullanıcıdan veri almak",
+        "B": "Veri tipini değiştirmek",
+        "C": "Ekrana çıktı vermek",
+        "D": "Değişken oluşturmak",
+        "E": "Koşul kontrolü yapmak"
+      },
+      "answer": "C",
+      "explanation": "print() fonksiyonu verilen değerleri veya metinleri standart çıktıya (ekrana/konsola) yazdırmak için kullanılır."
+    },
+    {
+      "id": "alg-94",
+      "num": 94,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Değişkenler, Veri Tipleri ve Girdi-Çıktı",
+      "question": "Bir değişkenin veri tipini öğrenmek için hangi fonksiyon kullanılır?",
+      "options": {
+        "A": "type()",
+        "B": "print()",
+        "C": "input()",
+        "D": "len()",
+        "E": "range()"
+      },
+      "answer": "A",
+      "explanation": "type(degisken) fonksiyonu, kendisine verilen değişkenin veya değerin veri tipini (ör. <class 'int'>) döndürür."
+    },
+    {
+      "id": "alg-95",
+      "num": 95,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Değişkenler, Veri Tipleri ve Girdi-Çıktı",
+      "question": "Python'da f-string kullanımının temel amacı nedir?",
+      "options": {
+        "A": "Metindeki boşlukları silmek",
+        "B": "Metni tam sayıya dönüştürmek",
+        "C": "Metnin uzunluğunu hesaplamak",
+        "D": "Değişkenlerin değerlerini metin içerisinde kullanmak",
+        "E": "Metindeki karakterleri sıralamak"
+      },
+      "answer": "D",
+      "explanation": "f-string (f\"...\"), süslü parantez {} içine yazılan değişken ve ifadelerin değerlerini doğrudan metnin içine yerleştirmek için kullanılır."
+    },
+    {
+      "id": "alg-96",
+      "num": 96,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Operatörler",
+      "question": "Python'da = operatörü hangi amaçla kullanılır?",
+      "options": {
+        "A": "Eşitlik kontrolü yapmak",
+        "B": "Değişkene değer atamak",
+        "C": "Veri tiplerini karşılaştırmak",
+        "D": "Bölme işlemi yapmak",
+        "E": "Mantıksal işlem yapmak"
+      },
+      "answer": "B",
+      "explanation": "Tek eşittir (=) atama operatörüdür ve sağdaki değeri soldaki değişkene atar. Eşitlik kontrolü için == kullanılır."
+    },
+    {
+      "id": "alg-97",
+      "num": 97,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Operatörler",
+      "question": "İki değerin birbirine eşit olup olmadığını kontrol etmek için hangi operatör kullanılır?",
+      "options": {
+        "A": "=",
+        "B": "!=",
+        "C": ">=",
+        "D": "%",
+        "E": "=="
+      },
+      "answer": "E",
+      "explanation": "İki değerin eşitliğini kontrol eden karşılaştırma operatörü == (çift eşittir) operatörüdür ve True veya False döndürür."
+    },
+    {
+      "id": "alg-98",
+      "num": 98,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Operatörler",
+      "question": "Mod alma operatörünün (%) görevi nedir?",
+      "options": {
+        "A": "Bir sayının yüzdesini hesaplamak",
+        "B": "İki sayıyı çarpmak",
+        "C": "İki sayıyı karşılaştırmak",
+        "D": "Bölme işleminin bölümünü bulmak",
+        "E": "Bölme işleminden kalan değeri bulmak"
+      },
+      "answer": "E",
+      "explanation": "Mod (%) operatörü bir bölme işleminden elde edilen kalan değeri verir (ör. 10 % 3 -> 1)."
+    },
+    {
+      "id": "alg-99",
+      "num": 99,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Operatörler",
+      "question": "Python'da // operatörü hangi işlemi gerçekleştirir?",
+      "options": {
+        "A": "Mod alma",
+        "B": "Taban bölmesi (Tam bölme)",
+        "C": "Üs alma",
+        "D": "Normal bölme",
+        "E": "Çarpma"
+      },
+      "answer": "B",
+      "explanation": "// operatörü taban bölmesi (tam bölme) yapar ve bölümün ondalık kısmını atarak tam kısmını döndürür (ör. 51 // 10 -> 5)."
+    },
+    {
+      "id": "alg-100",
+      "num": 100,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Operatörler",
+      "question": "and mantıksal operatörüyle birleştirilen iki koşulun sonucunun True olması için hangi durum gereklidir?",
+      "options": {
+        "A": "En az bir koşulun doğru olması",
+        "B": "İki koşulun da yanlış olması",
+        "C": "Koşullardan yalnızca birinin doğru olması",
+        "D": "İki koşulun da doğru olması",
+        "E": "İlk koşulun yanlış olması"
+      },
+      "answer": "D",
+      "explanation": "and (VE) operatörü yalnızca birleştirilen tüm koşullar True olduğunda True sonucunu üretir; biri bile False ise sonuç False olur."
+    },
+    {
+      "id": "alg-101",
+      "num": 101,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Operatörler",
+      "question": "or mantıksal operatörünün sonucu hangi durumda True olur?",
+      "options": {
+        "A": "Koşullardan en az biri doğru olduğunda",
+        "B": "Yalnızca iki koşul da yanlış olduğunda",
+        "C": "Yalnızca ilk koşul doğru olduğunda",
+        "D": "Yalnızca ikinci koşul doğru olduğunda",
+        "E": "İki koşulun veri tipi aynı olduğunda"
+      },
+      "answer": "A",
+      "explanation": "or (VEYA) operatörü koşullardan en az biri True olduğunda True döndürür; yalnızca tüm koşullar False iken False olur."
+    },
+    {
+      "id": "alg-102",
+      "num": 102,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Operatörler",
+      "question": "not operatörünün görevi nedir?",
+      "options": {
+        "A": "İki koşulu birleştirmek",
+        "B": "İki sayıyı karşılaştırmak",
+        "C": "Mantıksal değeri tersine çevirmek",
+        "D": "Değişkenin değerini silmek",
+        "E": "Programı durdurmak"
+      },
+      "answer": "C",
+      "explanation": "not (DEĞİL) operatörü mantıksal değeri tersine çevirir: not True -> False, not False -> True."
+    },
+    {
+      "id": "alg-103",
+      "num": 103,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Karar Yapıları",
+      "question": "if yapısı hangi amaçla kullanılır?",
+      "options": {
+        "A": "Bir işlemi sürekli tekrarlamak",
+        "B": "Kullanıcıdan veri almak",
+        "C": "Bir liste oluşturmak",
+        "D": "Belirli bir koşula göre işlem gerçekleştirmek",
+        "E": "Değişkenin veri tipini değiştirmek"
+      },
+      "answer": "D",
+      "explanation": "if karar yapısı, belirtilen koşul True olduğunda ilgili kod bloğunun çalışmasını sağlar."
+    },
+    {
+      "id": "alg-104",
+      "num": 104,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Karar Yapıları",
+      "question": "elif ifadesinin kullanım amacı nedir?",
+      "options": {
+        "A": "Döngüden çıkmak",
+        "B": "İlk koşulu tekrar çalıştırmak",
+        "C": "Önceki koşullar sağlanmadığında alternatif bir koşulu kontrol etmek",
+        "D": "Tüm koşulları aynı anda çalıştırmak",
+        "E": "Programı baştan başlatmak"
+      },
+      "answer": "C",
+      "explanation": "elif (else if), kendisinden önceki if/elif koşulları False olduğunda yeni bir alternatif koşulu kontrol etmek için kullanılır."
+    },
+    {
+      "id": "alg-105",
+      "num": 105,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Karar Yapıları",
+      "question": "Bir if-elif-else yapısında else bloğu ne zaman çalışır?",
+      "options": {
+        "A": "Önceki koşulların hiçbiri sağlanmadığında",
+        "B": "İlk koşul doğru olduğunda",
+        "C": "Her durumda",
+        "D": "Program başlatıldığında",
+        "E": "Bütün koşullar doğru olduğunda"
+      },
+      "answer": "A",
+      "explanation": "else bloğu, aynı zincirdeki if ve elif koşullarının hiçbiri sağlanmadığında (hepsi False olduğunda) varsayılan olarak çalışır."
+    },
+    {
+      "id": "alg-106",
+      "num": 106,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Karar Yapıları",
+      "question": "Python'da girintilerin (indentation) önemi nedir?",
+      "options": {
+        "A": "Değişkenlerin veri tipini belirler.",
+        "B": "Programdaki yorum satırlarını oluşturur.",
+        "C": "Matematiksel işlemlerin sonucunu değiştirir.",
+        "D": "Yalnızca kodun görünümünü düzenler.",
+        "E": "Hangi komutların bir kod bloğuna ait olduğunu belirler."
+      },
+      "answer": "E",
+      "explanation": "Python'da süslü parantez {} yerine girintiler (indentation) kullanılır; hangi satırların if, for, while veya fonksiyon bloğuna ait olduğunu girintiler belirler."
+    },
+    {
+      "id": "alg-107",
+      "num": 107,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Karar Yapıları",
+      "question": "match-case yapısının temel kullanım amacı nedir?",
+      "options": {
+        "A": "Bir işlemi belirli sayıda tekrarlamak",
+        "B": "Bir değeri farklı durumlarla eşleştirerek uygun işlemi gerçekleştirmek",
+        "C": "Bir listenin elemanlarını sıralamak",
+        "D": "Kullanıcıdan girdi almak",
+        "E": "Bir değişkenin veri tipini öğrenmek"
+      },
+      "answer": "B",
+      "explanation": "match-case yapısı, bir ifadeyi birden fazla olası durumla (case) karşılaştırıp eşleşen bloğu çalıştırmak için kullanılır."
+    },
+    {
+      "id": "alg-108",
+      "num": 108,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Karar Yapıları",
+      "question": "match-case yapısında case _ hangi amaçla kullanılır?",
+      "options": {
+        "A": "Diğer durumlarla eşleşme olmadığında varsayılan işlemi gerçekleştirmek",
+        "B": "Tüm durumları aynı anda çalıştırmak",
+        "C": "Döngü oluşturmak",
+        "D": "Değişkenin değerini sıfırlamak",
+        "E": "Bir sonraki durumu atlamak"
+      },
+      "answer": "A",
+      "explanation": "case _: joker (wildcard) desendir ve if-elif-else yapısındaki else gibi önceki case'lerin hiçbiri eşleşmediğinde çalışır."
+    },
+    {
+      "id": "alg-109",
+      "num": 109,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Döngüler ve Döngü Kontrolü",
+      "question": "Python'da kullanılan iki temel döngü yapısı hangileridir?",
+      "options": {
+        "A": "if ve else",
+        "B": "break ve continue",
+        "C": "match ve case",
+        "D": "for ve while",
+        "E": "input ve print"
+      },
+      "answer": "D",
+      "explanation": "Python'daki iki temel döngü yapısı for ve while döngüleridir."
+    },
+    {
+      "id": "alg-110",
+      "num": 110,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Döngüler ve Döngü Kontrolü",
+      "question": "while döngüsünün temel çalışma mantığı nedir?",
+      "options": {
+        "A": "Her zaman bir kez çalışması",
+        "B": "Bir listenin elemanlarını silmesi",
+        "C": "Belirtilen koşul doğru olduğu sürece tekrarlanması",
+        "D": "Yalnızca sayısal verilerle çalışması",
+        "E": "Koşul yanlış olduğunda çalışmaya başlaması"
+      },
+      "answer": "C",
+      "explanation": "while döngüsü, başındaki koşul True olduğu sürece içindeki kod bloğunu tekrar tekrar çalıştırır; koşul False olunca sonlanır."
+    },
+    {
+      "id": "alg-111",
+      "num": 111,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Döngüler ve Döngü Kontrolü",
+      "question": "for döngüsü hangi durumda kullanıma daha uygundur?",
+      "options": {
+        "A": "Bir değişkenin veri tipini değiştirmek gerektiğinde",
+        "B": "Bir koşulun sonucu yalnızca bir kez kontrol edileceğinde",
+        "C": "Kullanıcıdan tek bir veri alınacağında",
+        "D": "Programın sonlandırılması gerektiğinde",
+        "E": "Bir koleksiyonun elemanları üzerinde sırasıyla işlem yapılacağında"
+      },
+      "answer": "E",
+      "explanation": "for döngüsü bir liste, string, tuple veya range() gibi yinelenebilir (iterable) koleksiyonun elemanları üzerinde sırayla gezmek için en uygun yapıdır."
+    },
+    {
+      "id": "alg-112",
+      "num": 112,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Döngüler ve Döngü Kontrolü",
+      "question": "Python'da range() fonksiyonunun temel görevi nedir?",
+      "options": {
+        "A": "Bir metni karakterlerine ayırmak",
+        "B": "Belirli bir aralıkta tam sayılar oluşturmak",
+        "C": "Bir listenin uzunluğunu bulmak",
+        "D": "Koşulun sonucunu tersine çevirmek",
+        "E": "Sayıları metne dönüştürmek"
+      },
+      "answer": "B",
+      "explanation": "range(baslangic, bitis, adim) fonksiyonu belirli bir aralıkta düzenli artan veya azalan tam sayı dizisi üretir."
+    },
+    {
+      "id": "alg-113",
+      "num": 113,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Döngüler ve Döngü Kontrolü",
+      "question": "range() fonksiyonunun bitiş değeriyle ilgili hangi ifade doğrudur?",
+      "options": {
+        "A": "Bitiş değeri her zaman dahil edilir.",
+        "B": "Bitiş değeri oluşturulan sayı dizisine dahil edilmez.",
+        "C": "Bitiş değeri başlangıç değerine eşit olmak zorundadır.",
+        "D": "Bitiş değeri yalnızca negatif olabilir.",
+        "E": "Bitiş değeri döngünün veri tipini belirler."
+      },
+      "answer": "B",
+      "explanation": "range() fonksiyonunda bitiş (stop) değeri hariçtir; örneğin range(1, 6) ifadesi 1, 2, 3, 4, 5 sayılarını üretir, 6'yı dahil etmez."
+    },
+    {
+      "id": "alg-114",
+      "num": 114,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Döngüler ve Döngü Kontrolü",
+      "question": "break komutunun görevi nedir?",
+      "options": {
+        "A": "Döngüyü baştan başlatmak",
+        "B": "Döngünün yalnızca mevcut turunu atlamak",
+        "C": "Döngü değişkenini sıfırlamak",
+        "D": "Döngünün tekrar sayısını artırmak",
+        "E": "İçinde bulunduğu döngüyü sonlandırmak"
+      },
+      "answer": "E",
+      "explanation": "break komutu çalıştırıldığı anda içinde bulunduğu döngüyü tamamen sonlandırır ve döngüden sonraki satıra geçer."
+    },
+    {
+      "id": "alg-115",
+      "num": 115,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Döngüler ve Döngü Kontrolü",
+      "question": "continue komutunun görevi nedir?",
+      "options": {
+        "A": "Programı tamamen sonlandırmak",
+        "B": "Döngüyü tamamen sonlandırmak",
+        "C": "Döngü koşulunu False yapmak",
+        "D": "Mevcut turun kalan işlemlerini atlayarak sonraki tura geçmek",
+        "E": "Döngü sayacını sıfırlamak"
+      },
+      "answer": "D",
+      "explanation": "continue komutu o turdaki alt satırları çalıştırmadan atlar ve döngünün bir sonraki adımına (turuna) geçer."
+    },
+    {
+      "id": "alg-116",
+      "num": 116,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Döngüler ve Döngü Kontrolü",
+      "question": "Döngülerde sayaç değişkeni hangi amaçla kullanılır?",
+      "options": {
+        "A": "Değişkenin veri tipini saklamak",
+        "B": "Programın çıktısını gizlemek",
+        "C": "Tekrar veya gerçekleşme sayısını takip etmek",
+        "D": "Koşulları tamamen kaldırmak",
+        "E": "Kullanıcı girdilerini silmek"
+      },
+      "answer": "C",
+      "explanation": "Sayaç değişkeni (ör. hak, boslukSayisi, sayac) bir olayın kaç kez gerçekleştiğini veya döngünün kaç tur döndüğünü takip etmek için kullanılır."
+    },
+    {
+      "id": "alg-117",
+      "num": 117,
+      "course": "algoritma",
+      "topic": "Final Defteri · Teorik: Döngüler ve Döngü Kontrolü",
+      "question": "Sonsuz döngü nedir?",
+      "options": {
+        "A": "Sonlanma koşulu gerçekleşmediği için sürekli çalışan döngü",
+        "B": "Hiç çalışmayan döngü",
+        "C": "Yalnızca bir kez çalışan döngü",
+        "D": "İki farklı döngünün art arda kullanılması",
+        "E": "Başlangıç değeri sıfır olan döngü"
+      },
+      "answer": "A",
+      "explanation": "Döngü koşulu hiçbir zaman False olmazsa (ve break ile çıkılmazsa) döngü durmadan çalışır; buna sonsuz döngü denir."
+    },
+    {
+      "id": "alg-118",
+      "num": 118,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Değişkenler ve Tip Dönüşümleri",
+      "question": "Koddaki değişkenlerin veri tipleri sırasıyla hangisidir?",
+      "options": {
+        "A": "str, int, bool, float",
+        "B": "str, int, float, bool",
+        "C": "str, int, float, str",
+        "D": "str, float, int, bool",
+        "E": "int, str, float, bool"
+      },
+      "answer": "B",
+      "explanation": "\"Cemal\" -> str, 85 -> int, 80.5 -> float, True -> bool olduğu için tipler sırasıyla str, int, float, bool şeklindedir.",
+      "code": "ogrenciAdi = \"Cemal\"\nvizeNotu = 85\nnotOrtalama = 80.5\ngecmeDurumu = True\n\nprint(type(ogrenciAdi))\nprint(type(vizeNotu))\nprint(type(notOrtalama))\nprint(type(gecmeDurumu))"
+    },
+    {
+      "id": "alg-119",
+      "num": 119,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Değişkenler ve Tip Dönüşümleri",
+      "question": "vizeNotu = 85.0 olarak değiştirilirse type(vizeNotu) hangi veri tipini gösterir?",
+      "options": {
+        "A": "bool",
+        "B": "float",
+        "C": "list",
+        "D": "int",
+        "E": "str"
+      },
+      "answer": "B",
+      "explanation": "Ondalık nokta içeren sayılar (85.0 gibi, ondalık kısmı sıfır olsa bile) Python'da float veri tipindedir.",
+      "code": "ogrenciAdi = \"Cemal\"\nvizeNotu = 85\nnotOrtalama = 80.5\ngecmeDurumu = True\n\nprint(type(ogrenciAdi))\nprint(type(vizeNotu))\nprint(type(notOrtalama))\nprint(type(gecmeDurumu))"
+    },
+    {
+      "id": "alg-120",
+      "num": 120,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Değişkenler ve Tip Dönüşümleri",
+      "question": "Kod çalıştırıldığında öğrenci not ortalaması hangi değerle yazdırılır?",
+      "options": {
+        "A": "True",
+        "B": "85.0",
+        "C": "85",
+        "D": "80.5",
+        "E": "80"
+      },
+      "answer": "D",
+      "explanation": "f-string içindeki {notOrtalama} ifadesi notOrtalama değişkeninin değeri olan 80.5'i doğrudan yazdırır.",
+      "code": "ogrenciAdi = \"Cemal\"\nvizeNotu = 85\nnotOrtalama = 80.5\ngecmeDurumu = True\n\nprint(\n    f\"Öğrenci Adı : {ogrenciAdi} \\n\"\n    f\"Öğrenci Vize Notu : {vizeNotu} \\n\"\n    f\"Öğrenci Not Ortalaması : {notOrtalama} \\n\"\n    f\"Öğrenci Geçme Durumu : {gecmeDurumu}\"\n)"
+    },
+    {
+      "id": "alg-121",
+      "num": 121,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Değişkenler ve Tip Dönüşümleri",
+      "question": "Kodda kullanılan \\n ne işe yarar?",
+      "options": {
+        "A": "Metni büyük harfe çevirir.",
+        "B": "Yeni satıra geçilmesini sağlar.",
+        "C": "Değişkeni tam sayıya dönüştürür.",
+        "D": "Önceki satırı siler.",
+        "E": "Bir boşluk karakteri ekler."
+      },
+      "answer": "B",
+      "explanation": "\\n (newline) kaçış karakteri, metin yazdırılırken imlecin bir alt (yeni) satıra geçmesini sağlar.",
+      "code": "ogrenciAdi = \"Cemal\"\nvizeNotu = 85\nnotOrtalama = 80.5\ngecmeDurumu = True\n\nprint(\n    f\"Öğrenci Adı : {ogrenciAdi} \\n\"\n    f\"Öğrenci Vize Notu : {vizeNotu} \\n\"\n    f\"Öğrenci Not Ortalaması : {notOrtalama} \\n\"\n    f\"Öğrenci Geçme Durumu : {gecmeDurumu}\"\n)"
+    },
+    {
+      "id": "alg-122",
+      "num": 122,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Değişkenler ve Tip Dönüşümleri",
+      "question": "Yukarıdaki kodda metnin başında kullanılan f harfinin görevi nedir?",
+      "options": {
+        "A": "Metni büyük harfe dönüştürmek.",
+        "B": "Değişkenlerin değerlerini metin içerisinde kullanabilmek.",
+        "C": "Değişkenlerin veri tiplerini değiştirmek.",
+        "D": "Metin içerisinde boşluk oluşturmak.",
+        "E": "Metni yeni bir satıra yazdırmak."
+      },
+      "answer": "B",
+      "explanation": "Tırnak önündeki f harfi f-string oluşturur ve süslü parantez içindeki {ogrenciAdi}, {vizeNotu} değişkenlerinin değerlerini metne yerleştirir.",
+      "code": "ogrenciAdi = \"Cemal\"\nvizeNotu = 85\n\nprint(f\"Öğrenci Adı: {ogrenciAdi}, Vize Notu: {vizeNotu}\")"
+    },
+    {
+      "id": "alg-123",
+      "num": 123,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Değişkenler ve Tip Dönüşümleri",
+      "question": "Yukarıdaki kodda f harfi kaldırılırsa ekrana ne yazdırılır?",
+      "options": {
+        "A": "Öğrenci Adı: Cemal, Vize Notu: 85",
+        "B": "Cemal, 85",
+        "C": "SyntaxError",
+        "D": "Öğrenci Adı: {ogrenciAdi}, Vize Notu: {vizeNotu}",
+        "E": "Öğrenci Adı: ogrenciAdi, Vize Notu: vizeNotu"
+      },
+      "answer": "D",
+      "explanation": "f öneki olmazsa string düz metin olarak değerlendirilir; {ogrenciAdi} ve {vizeNotu} süslü parantezleriyle birlikte aynen yazdırılır.",
+      "code": "ogrenciAdi = \"Cemal\"\nvizeNotu = 85\n\nprint(f\"Öğrenci Adı: {ogrenciAdi}, Vize Notu: {vizeNotu}\")"
+    },
+    {
+      "id": "alg-124",
+      "num": 124,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Değişkenler ve Tip Dönüşümleri",
+      "question": "Kullanıcı 20 girerse son print komutunda hangi mesaj yazdırılır?",
+      "options": {
+        "A": "Gelecek yıl yaşın: 1",
+        "B": "Gelecek yıl yaşın: 21",
+        "C": "Gelecek yıl yaşın: 201",
+        "D": "Gelecek yıl yaşın: 20",
+        "E": "Gelecek yıl yaşın: 19"
+      },
+      "answer": "B",
+      "explanation": "yas = int(\"20\") ile 20 tam sayısına dönüştürülür; yas + 1 = 21 olur ve \"Gelecek yıl yaşın: 21\" yazdırılır.",
+      "code": "yas_metni = input(\"Yaşın kaç? \")\nprint(\"İlk tür:\", type(yas_metni))\nyas = int(yas_metni)\nprint(\"Dönüşümden sonra:\", type(yas))\nprint(\"Gelecek yıl yaşın:\", yas + 1)"
+    },
+    {
+      "id": "alg-125",
+      "num": 125,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Değişkenler ve Tip Dönüşümleri",
+      "question": "int(yas_metni) kullanılmadan doğrudan yas_metni + 1 yazılırsa ne olur?",
+      "options": {
+        "A": "TypeError oluşur.",
+        "B": "20 sonucunu verir.",
+        "C": "21 sonucunu verir.",
+        "D": "201 sonucunu verir.",
+        "E": "Değişken otomatik olarak float olur."
+      },
+      "answer": "A",
+      "explanation": "yas_metni str tipindedir. Python'da str ile int doğrudan + operatörüyle toplanamaz ve TypeError hatası oluşur.",
+      "code": "yas_metni = input(\"Yaşın kaç? \")\nprint(\"İlk tür:\", type(yas_metni))\nyas = int(yas_metni)\nprint(\"Dönüşümden sonra:\", type(yas))\nprint(\"Gelecek yıl yaşın:\", yas + 1)"
+    },
+    {
+      "id": "alg-126",
+      "num": 126,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Değişkenler ve Tip Dönüşümleri",
+      "question": "Bu programın çalışması için int() kullanılmasının temel amacı nedir?",
+      "options": {
+        "A": "Metin olarak alınan doğum yılını aritmetik işlem yapılabilen tam sayıya dönüştürmek.",
+        "B": "Doğum yılını otomatik olarak tahmin etmek.",
+        "C": "Girdi alımını engellemek.",
+        "D": "2026 sayısını metne çevirmek.",
+        "E": "Çıktıyı metne çevirmek."
+      },
+      "answer": "A",
+      "explanation": "input() metin (str) döndürdüğü için 2026 - dogumYili çıkarma işleminin yapılabilmesi adına girdiyi int() ile tam sayıya çevirmek gerekir.",
+      "code": "dogumYili = int(input(\"Doğum Yılını Girin \"))\nyas = 2026 - dogumYili\nprint(\"Yaşınız : \", yas)"
+    },
+    {
+      "id": "alg-127",
+      "num": 127,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Operatörler",
+      "question": "Sırasıyla sayi1 / sayi2, sayi1 // sayi2 ve sayi1 % sayi2 ifadelerinin çıktıları hangisidir?",
+      "options": {
+        "A": "5, 5.1, 1",
+        "B": "5, 5, 0",
+        "C": "5.1, 1, 5",
+        "D": "5.1, 5, 1",
+        "E": "5.1, 5, 0"
+      },
+      "answer": "D",
+      "explanation": "51 / 10 = 5.1 (normal bölme), 51 // 10 = 5 (tam bölme), 51 % 10 = 1 (kalan).",
+      "code": "sayi1 = 51\nsayi2 = 10\n\nprint(sayi1 + sayi2)\nprint(sayi1 - sayi2)\nprint(sayi1 * sayi2)\nprint(sayi1 / sayi2)\nprint(sayi1 // sayi2)\nprint(sayi1 % sayi2)"
+    },
+    {
+      "id": "alg-128",
+      "num": 128,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Operatörler",
+      "question": "Hangisi bölme işleminden kalan değeri verir?",
+      "options": {
+        "A": "sayi1 / sayi2",
+        "B": "sayi1 % sayi2",
+        "C": "sayi1 - sayi2",
+        "D": "sayi1 * sayi2",
+        "E": "sayi1 // sayi2"
+      },
+      "answer": "B",
+      "explanation": "Mod (%) operatörü bölme işleminden kalanı döndürür: sayi1 % sayi2.",
+      "code": "sayi1 = 51\nsayi2 = 10\n\nprint(sayi1 + sayi2)\nprint(sayi1 - sayi2)\nprint(sayi1 * sayi2)\nprint(sayi1 / sayi2)\nprint(sayi1 // sayi2)\nprint(sayi1 % sayi2)"
+    },
+    {
+      "id": "alg-129",
+      "num": 129,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Operatörler",
+      "question": "Kodun çıktısı kaçtır?",
+      "options": {
+        "A": "25",
+        "B": "28",
+        "C": "43",
+        "D": "163",
+        "E": "24"
+      },
+      "answer": "B",
+      "explanation": "İşlem önceliğine göre önce parantez (4 - 1) = 3 ve çarpma 5 * 4 = 20 hesaplanır; ardından 45 - 20 + 3 = 28 bulunur.",
+      "code": "a = 45\nb = 4\nprint(a - 5 * b + (b - 1))"
+    },
+    {
+      "id": "alg-130",
+      "num": 130,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Operatörler",
+      "question": "Kod değiştirilmeden çalıştırılırsa üç print komutunun çıktısı sırasıyla nedir?",
+      "options": {
+        "A": "True, True, False",
+        "B": "True, False, False",
+        "C": "False, False, True",
+        "D": "False, True, False",
+        "E": "True, False, True"
+      },
+      "answer": "A",
+      "explanation": "yas = 25 için: (25 >= 18 and 25 <= 65) -> True; (25 < 18 or 25 < 65) -> False or True -> True; (25 < 18 or 25 > 65) -> False or False -> False.",
+      "code": "yas = 25\nprint(yas >= 18 and yas <= 65)\nprint(yas < 18 or yas < 65)\nprint(yas < 18 or yas > 65)"
+    },
+    {
+      "id": "alg-131",
+      "num": 131,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Operatörler",
+      "question": "Yaşı 18 ile 65 arasında (sınırlar hariç) olan kişileri belirlemek için hangisi doğrudur?",
+      "options": {
+        "A": "yas < 18 and yas > 65",
+        "B": "yas <= 18 or yas >= 65",
+        "C": "yas < 18 or yas < 65",
+        "D": "yas < 18 or yas > 65",
+        "E": "yas > 18 and yas < 65"
+      },
+      "answer": "E",
+      "explanation": "Sınırlar hariç (18 ve 65 dahil değil) aralığı belirtmek için yas > 18 and yas < 65 koşulu yazılır.",
+      "code": "yas = 25\nprint(yas >= 18 and yas <= 65)\nprint(yas < 18 or yas < 65)\nprint(yas < 18 or yas > 65)"
+    },
+    {
+      "id": "alg-132",
+      "num": 132,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Operatörler",
+      "question": "İki print komutunun çıktısı sırasıyla nedir?",
+      "options": {
+        "A": "28, 28",
+        "B": "True, False",
+        "C": "False, False",
+        "D": "True, True",
+        "E": "False, True"
+      },
+      "answer": "C",
+      "explanation": "yas = 28 için ilk ifadede 28 <= 25 False olduğundan sonuç False; ikinci ifadede 28 < 18 False ve 28 > 65 False olduğundan sonuç False olur.",
+      "code": "yas = 28\nprint(yas >= 18 and yas <= 25 and yas % 2 == 0)\nprint(yas < 18 or yas > 65)"
+    },
+    {
+      "id": "alg-133",
+      "num": 133,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Operatörler",
+      "question": "İlk print komutunun True yazdırması için yas değişkeni hangi değeri almalıdır?",
+      "options": {
+        "A": "19",
+        "B": "28",
+        "C": "25",
+        "D": "24",
+        "E": "17"
+      },
+      "answer": "D",
+      "explanation": "yas hem 18 ile 25 arasında (sınırlar dahil) hem de çift (yas % 2 == 0) olmalıdır. Şıklarda bunu sağlayan tek değer 24'tür.",
+      "code": "yas = 28\nprint(yas >= 18 and yas <= 25 and yas % 2 == 0)\nprint(yas < 18 or yas > 65)"
+    },
+    {
+      "id": "alg-134",
+      "num": 134,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Karar Yapıları (if, elif, else)",
+      "question": "Kodun çıktısı nedir?",
+      "options": {
+        "A": "Hiçbir şey yazdırılmaz.",
+        "B": "Başarılı",
+        "C": "40",
+        "D": "Başarısız",
+        "E": "False"
+      },
+      "answer": "A",
+      "explanation": "puan = 40 olduğu için puan >= 60 koşulu False olur; else bloğu da bulunmadığından ekrana hiçbir şey yazdırılmaz.",
+      "code": "puan = 40\nif puan >= 60:\n    print(\"Başarılı\")"
+    },
+    {
+      "id": "alg-135",
+      "num": 135,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Karar Yapıları (if, elif, else)",
+      "question": "puan = 60 olarak değiştirilirse ekrana Başarılı yazdırılır. (Doğru/Yanlış)",
+      "options": {
+        "A": "Doğru",
+        "B": "Yanlış"
+      },
+      "answer": "A",
+      "explanation": "Koşul >= (büyük veya eşit) olduğundan 60 >= 60 True üretir ve ekrana \"Başarılı\" yazdırılır.",
+      "code": "puan = 40\nif puan >= 60:\n    print(\"Başarılı\")"
+    },
+    {
+      "id": "alg-136",
+      "num": 136,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Karar Yapıları (if, elif, else)",
+      "question": "Aşağıdaki koşullardan hangisi mevcut if koşuluyla eşdeğerdir?",
+      "options": {
+        "A": "if False:",
+        "B": "if marketeGitmeDurumu == False:",
+        "C": "if not marketeGitmeDurumu:",
+        "D": "if marketeGitmeDurumu == 'True':",
+        "E": "if marketeGitmeDurumu == True:"
+      },
+      "answer": "E",
+      "explanation": "Boolean bir değişken için if marketeGitmeDurumu: yazımı if marketeGitmeDurumu == True: ile eşdeğerdir.",
+      "code": "marketeGitmeDurumu = True\nif marketeGitmeDurumu:\n    print(\"Ekmek Al\")"
+    },
+    {
+      "id": "alg-137",
+      "num": 137,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Karar Yapıları (if, elif, else)",
+      "question": "marketeGitmeDurumu = False olarak değiştirilirse yine Ekmek Al yazdırılır. (Doğru/Yanlış)",
+      "options": {
+        "A": "Doğru",
+        "B": "Yanlış"
+      },
+      "answer": "B",
+      "explanation": "marketeGitmeDurumu False olduğunda if koşulu sağlanmaz ve print(\"Ekmek Al\") satırı çalışmaz.",
+      "code": "marketeGitmeDurumu = True\nif marketeGitmeDurumu:\n    print(\"Ekmek Al\")"
+    },
+    {
+      "id": "alg-138",
+      "num": 138,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Karar Yapıları (if, elif, else)",
+      "question": "Puan 60 iken kod ne yazdırır?",
+      "options": {
+        "A": "Waaoow",
+        "B": "Geçti",
+        "C": "Waaoow ve Geçti",
+        "D": "Kaldı",
+        "E": "Hiçbir çıktı üretmez."
+      },
+      "answer": "B",
+      "explanation": "60 == 100 False olduğu için ilk if çalışmaz; 60 >= 50 True olduğu için ikinci if çalışır ve \"Geçti\" yazdırılır.",
+      "code": "puan = 60\n\nif puan == 100:\n    print(\"Waaoow\")\n\nif puan >= 50:\n    print(\"Geçti\")\nelse:\n    print(\"Kaldı\")"
+    },
+    {
+      "id": "alg-139",
+      "num": 139,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Karar Yapıları (if, elif, else)",
+      "question": "Puan 100 olursa programın çıktısı ne olur?",
+      "options": {
+        "A": "Hiçbir çıktı oluşmaz.",
+        "B": "Sadece Waaoow",
+        "C": "Sadece Geçti",
+        "D": "Sadece Kaldı",
+        "E": "Sırasıyla Waaoow ve Geçti"
+      },
+      "answer": "E",
+      "explanation": "İki ayrı (bağımsız) if bloğu bulunduğu için puan = 100 hem puan == 100 hem de puan >= 50 koşulunu sağlar; sırasıyla \"Waaoow\" ve \"Geçti\" yazdırılır.",
+      "code": "puan = 60\n\nif puan == 100:\n    print(\"Waaoow\")\n\nif puan >= 50:\n    print(\"Geçti\")\nelse:\n    print(\"Kaldı\")"
+    },
+    {
+      "id": "alg-140",
+      "num": 140,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Karar Yapıları (if, elif, else)",
+      "question": "havaDurumu = 'Karlı' olarak değiştirilirse program ne yazdırır?",
+      "options": {
+        "A": "Bot Giy",
+        "B": "Yağmurlu",
+        "C": "Spor Ayakkabı Giy",
+        "D": "Karlı",
+        "E": "Hiçbir çıktı oluşmaz."
+      },
+      "answer": "C",
+      "explanation": "\"Karlı\" == \"Yağmurlu\" False olacağından else bloğu çalışır ve \"Spor Ayakkabı Giy\" yazdırılır.",
+      "code": "havaDurumu = \"Yağmurlu\"\nif havaDurumu == \"Yağmurlu\":\n    print(\"Bot Giy\")\nelse:\n    print(\"Spor Ayakkabı Giy\")"
+    },
+    {
+      "id": "alg-141",
+      "num": 141,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Karar Yapıları (if, elif, else)",
+      "question": "Kullanıcı Karlı girerse hangi çıktı oluşur?",
+      "options": {
+        "A": "Sandalet Giy",
+        "B": "Hiçbir çıktı oluşmaz.",
+        "C": "Spor Ayakkabı Giy",
+        "D": "Bot Giy",
+        "E": "Waterproof Ayakkabını Giy"
+      },
+      "answer": "D",
+      "explanation": "Kullanıcı \"Karlı\" girdiğinde elif havaDurumu == \"Karlı\": bloğu eşleşir ve \"Bot Giy\" yazdırılır.",
+      "code": "havaDurumu = input(\"Hava Durumu Girin \")\nif havaDurumu == \"Güneşli\":\n    print(\"Sandalet Giy\")\nelif havaDurumu == \"Yağmurlu\":\n    print(\"Waterproof Ayakkabını Giy\")\nelif havaDurumu == \"Karlı\":\n    print(\"Bot Giy\")\nelse:\n    print(\"Spor Ayakkabı Giy\")"
+    },
+    {
+      "id": "alg-142",
+      "num": 142,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Karar Yapıları (if, elif, else)",
+      "question": "Kullanıcı küçük harfle güneş yazarsa hangi çıktı oluşur?",
+      "options": {
+        "A": "Waterproof Ayakkabını Giy",
+        "B": "Spor Ayakkabı Giy",
+        "C": "Sandalet Giy",
+        "D": "Bot Giy",
+        "E": "Hiçbir çıktı oluşmaz."
+      },
+      "answer": "B",
+      "explanation": "Python string karşılaştırmasında büyük/küçük harfe ve birebir eşleşmeye duyarlıdır. \"güneş\" hiçbir if/elif ile eşleşmediği için else bloğu çalışır ve \"Spor Ayakkabı Giy\" yazdırılır.",
+      "code": "havaDurumu = input(\"Hava Durumu Girin \")\nif havaDurumu == \"Güneşli\":\n    print(\"Sandalet Giy\")\nelif havaDurumu == \"Yağmurlu\":\n    print(\"Waterproof Ayakkabını Giy\")\nelif havaDurumu == \"Karlı\":\n    print(\"Bot Giy\")\nelse:\n    print(\"Spor Ayakkabı Giy\")"
+    },
+    {
+      "id": "alg-143",
+      "num": 143,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Karar Yapıları (if, elif, else)",
+      "question": "Kullanıcı 18 girerse hangi çıktı oluşur?",
+      "options": {
+        "A": "Kahvaltı Zamanı",
+        "B": "Yemek Yeme Zamanı Değil",
+        "C": "Hiçbir çıktı oluşmaz.",
+        "D": "Akşam Yemeği Zamanı",
+        "E": "Öğle Yemeği Zamanı"
+      },
+      "answer": "B",
+      "explanation": "Akşam yemeği koşulu saat < 18 (18 hariç) olduğundan 18 değeri hiçbir aralığa girmez; else bloğu çalışır ve \"Yemek Yeme Zamanı Değil\" yazdırılır.",
+      "code": "saat = int(input(\"Saat Aralığı Girin \"))\nif saat >= 8 and saat < 12:\n    print(\"Kahvaltı Zamanı\")\nelif saat >= 12 and saat < 15:\n    print(\"Öğle Yemeği Zamanı\")\nelif saat >= 15 and saat < 18:\n    print(\"Akşam Yemeği Zamanı\")\nelse:\n    print(\"Yemek Yeme Zamanı Değil\")"
+    },
+    {
+      "id": "alg-144",
+      "num": 144,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: match-case Yapısı",
+      "question": "Birinci sayı 12, ikinci sayı 5 ve işlem - olduğunda iki yöntemin çıktısı sırasıyla hangisidir?",
+      "options": {
+        "A": "7 ve 7",
+        "B": "12 ve 5",
+        "C": "7 ve -7",
+        "D": "60 ve 60",
+        "E": "17 ve 17"
+      },
+      "answer": "A",
+      "explanation": "Her iki yöntem de (match-case ve if-elif-else) islem == \"-\" durumunda sayi1 - sayi2 yani 12 - 5 = 7 sonucunu yazdırır.",
+      "code": "sayi1 = int(input(\"Birinci Sayıyı Girin \"))\nsayi2 = int(input(\"İkinci Sayıyı Girin \"))\nislem = input(\"İşlemi Giriniz (+ , - , * , /) \")\n\n# Yöntem 1\nmatch islem:\n    case \"+\":\n        print(sayi1 + sayi2)\n    case \"-\":\n        print(sayi1 - sayi2)\n    case \"*\":\n        print(sayi1 * sayi2)\n    case \"/\":\n        print(sayi1 / sayi2)\n    case _:\n        print(\"Geçersiz İşlem\")\n\n# Yöntem 2\nif islem == \"+\":\n    print(sayi1 + sayi2)\nelif islem == \"-\":\n    print(sayi1 - sayi2)\nelif islem == \"*\":\n    print(sayi1 * sayi2)\nelif islem == \"/\":\n    print(sayi1 / sayi2)\nelse:\n    print(\"Geçersiz İşlem\")"
+    },
+    {
+      "id": "alg-145",
+      "num": 145,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: match-case Yapısı",
+      "question": "match-case içindeki case _: ne işe yarar?",
+      "options": {
+        "A": "İkinci sayıyı sıfıra eşitler.",
+        "B": "Döngüyü durdurur.",
+        "C": "Hiçbir önceki case eşleşmezse çalışır.",
+        "D": "Yalnızca toplama işleminde çalışır.",
+        "E": "Her durumda çalışır."
+      },
+      "answer": "C",
+      "explanation": "case _: varsayılan (default) durumdur; yukarıdaki case'lerden hiçbiri eşleşmediğinde çalışır.",
+      "code": "sayi1 = int(input(\"Birinci Sayıyı Girin \"))\nsayi2 = int(input(\"İkinci Sayıyı Girin \"))\nislem = input(\"İşlemi Giriniz (+ , - , * , /) \")\n\n# Yöntem 1\nmatch islem:\n    case \"+\":\n        print(sayi1 + sayi2)\n    case \"-\":\n        print(sayi1 - sayi2)\n    case \"*\":\n        print(sayi1 * sayi2)\n    case \"/\":\n        print(sayi1 / sayi2)\n    case _:\n        print(\"Geçersiz İşlem\")\n\n# Yöntem 2\nif islem == \"+\":\n    print(sayi1 + sayi2)\nelif islem == \"-\":\n    print(sayi1 - sayi2)\nelif islem == \"*\":\n    print(sayi1 * sayi2)\nelif islem == \"/\":\n    print(sayi1 / sayi2)\nelse:\n    print(\"Geçersiz İşlem\")"
+    },
+    {
+      "id": "alg-146",
+      "num": 146,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: match-case Yapısı",
+      "question": "Yukarıdaki case satırlarında kullanılan | işareti burada hangi anlama gelir?",
+      "options": {
+        "A": "Belirtilen değerlerden herhangi biri eşleşebilir.",
+        "B": "Program sonlanır.",
+        "C": "Girdi tam sayıya dönüştürülür.",
+        "D": "İki metin birleştirilir.",
+        "E": "İki değerin aynı anda girilmesi gerekir."
+      },
+      "answer": "A",
+      "explanation": "match-case desenlerinde | (OR) operatörü birden fazla değeri aynı case bloğunda toplar; belirtilen değerlerden herhangi biri eşleşirse o blok çalışır.",
+      "code": "girilenGun = input(\"Gün Giriniz \")\nmatch girilenGun:\n    case \"Cumartesi\" | \"Pazar\":\n        print(\"Hafta sonu\")\n    case \"Pazartesi\" | \"Salı\" | \"Çarşamba\" | \"Perşembe\" | \"Cuma\":\n        print(\"Hafta içi\")\n    case _:\n        print(\"Bilinmeyen gün\")"
+    },
+    {
+      "id": "alg-147",
+      "num": 147,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: match-case Yapısı",
+      "question": "Kullanıcı 6 girerse gunAdi değişkeninin değeri ve ekrana yazdırılan mesaj sırasıyla hangisidir?",
+      "options": {
+        "A": "Pazar / Hafta Sonu",
+        "B": "Cumartesi / Hafta Sonu",
+        "C": "Cumartesi / Hafta İçi",
+        "D": "6 / Bilinmeyen Gün",
+        "E": "Cuma / Hafta İçi"
+      },
+      "answer": "B",
+      "explanation": "İlk match bloğunda case 6 eşleşip gunAdi = \"Cumartesi\" olur; ikinci match bloğunda \"Cumartesi\" eşleşip \"Hafta Sonu\" yazdırılır.",
+      "code": "girilenGun = int(input(\"Gün Giriniz \"))\nmatch girilenGun:\n    case 1:\n        gunAdi = \"Pazartesi\"\n    case 2:\n        gunAdi = \"Salı\"\n    case 3:\n        gunAdi = \"Çarşamba\"\n    case 4:\n        gunAdi = \"Perşembe\"\n    case 5:\n        gunAdi = \"Cuma\"\n    case 6:\n        gunAdi = \"Cumartesi\"\n    case 7:\n        gunAdi = \"Pazar\"\n    case _:\n        gunAdi = \"Bilinmeyen Gün\"\n\nmatch gunAdi:\n    case \"Cumartesi\" | \"Pazar\":\n        print(\"Hafta Sonu\")\n    case \"Pazartesi\" | \"Salı\" | \"Çarşamba\" | \"Perşembe\" | \"Cuma\":\n        print(\"Hafta İçi\")"
+    },
+    {
+      "id": "alg-148",
+      "num": 148,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: for ve range()",
+      "question": "A, B, C ve D döngüleri sırasıyla kaç kez çalışır?",
+      "options": {
+        "A": "3, 5, 5, 6",
+        "B": "2, 4, 5, 5",
+        "C": "3, 4, 6, 5",
+        "D": "3, 5, 6, 6",
+        "E": "4, 4, 7, 5"
+      },
+      "answer": "C",
+      "explanation": "A: range(3) -> 0,1,2 (3 kez); B: range(1,5) -> 1,2,3,4 (4 kez); C: range(6) -> 0..5 (6 kez); D: range(1,6) -> 1..5 (5 kez).",
+      "code": "# A\nfor i in range(3):\n    print(i)\n\n# B\nfor i in range(1, 5):\n    print(i)\n\n# C\nfor sayi in range(6):\n    print(sayi)\n\n# D\nfor sayi in range(1, 6):\n    print(sayi)"
+    },
+    {
+      "id": "alg-149",
+      "num": 149,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: for ve range()",
+      "question": "1, 2, 3, 4, 5 sayılarını yazdıran range ifadesi hangisidir?",
+      "options": {
+        "A": "range(1, 6)",
+        "B": "range(1, 5)",
+        "C": "range(2, 6)",
+        "D": "range(5)",
+        "E": "range(0, 6)"
+      },
+      "answer": "A",
+      "explanation": "Başlangıç 1 dahil, bitiş 6 hariç olduğundan range(1, 6) ifadesi 1, 2, 3, 4, 5 sayılarını üretir.",
+      "code": "# A\nfor i in range(3):\n    print(i)\n\n# B\nfor i in range(1, 5):\n    print(i)\n\n# C\nfor sayi in range(6):\n    print(sayi)\n\n# D\nfor sayi in range(1, 6):\n    print(sayi)"
+    },
+    {
+      "id": "alg-150",
+      "num": 150,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: for ve range()",
+      "question": "A ve C döngülerinde yazdırılan son sayılar sırasıyla hangisidir?",
+      "options": {
+        "A": "13 ve 50",
+        "B": "10 ve 55",
+        "C": "12 ve 50",
+        "D": "10 ve 50",
+        "E": "13 ve 55"
+      },
+      "answer": "D",
+      "explanation": "A: range(1, 13, 3) -> 1, 4, 7, 10 (13 hariç, son sayı 10). C: range(10, 55, 5) -> 10, 15, ..., 50 (55 hariç, son sayı 50).",
+      "code": "# A\nfor i in range(1, 13, 3):\n    print(i)\n\n# B\nfor sayi in range(1, 30, 3):\n    print(sayi)\n\n# C\nfor i in range(10, 55, 5):\n    print(i)\n\n# D\nfor sayi in range(1, 7, 2):\n    print(sayi)"
+    },
+    {
+      "id": "alg-151",
+      "num": 151,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: for ve range()",
+      "question": "D döngüsünün çıktıları hangisidir?",
+      "options": {
+        "A": "2, 4, 6",
+        "B": "1, 3, 5, 7",
+        "C": "1, 2, 3, 4, 5, 6",
+        "D": "1, 3, 5",
+        "E": "0, 2, 4, 6"
+      },
+      "answer": "D",
+      "explanation": "range(1, 7, 2) 1'den başlayıp 2'şer artarak 7 hariç 1, 3, 5 sayılarını üretir.",
+      "code": "# A\nfor i in range(1, 13, 3):\n    print(i)\n\n# B\nfor sayi in range(1, 30, 3):\n    print(sayi)\n\n# C\nfor i in range(10, 55, 5):\n    print(i)\n\n# D\nfor sayi in range(1, 7, 2):\n    print(sayi)"
+    },
+    {
+      "id": "alg-152",
+      "num": 152,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: for ve range()",
+      "question": "A döngüsünde yazdırılan son sayı kaçtır?",
+      "options": {
+        "A": "15",
+        "B": "50",
+        "C": "10",
+        "D": "20",
+        "E": "5"
+      },
+      "answer": "A",
+      "explanation": "range(50, 10, -5) 50'den geriye 5'er azalır: 50, 45, 40, 35, 30, 25, 20, 15 (10 bitiş değeri hariçtir).",
+      "code": "# A\nfor i in range(50, 10, -5):\n    print(i)\n\n# B\nfor sayi in range(50, 0, -2):\n    print(sayi)\n\n# C\nfor sayi in range(6, 1, -2):\n    print(sayi)\n\n# D\nfor i in range(30, 0, -3):\n    print(i)"
+    },
+    {
+      "id": "alg-153",
+      "num": 153,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: for ve range()",
+      "question": "C döngüsü hangi sayıları yazdırır?",
+      "options": {
+        "A": "6, 4, 2",
+        "B": "6, 5, 4, 3, 2",
+        "C": "1, 3, 5",
+        "D": "6, 4",
+        "E": "6, 4, 2, 0"
+      },
+      "answer": "A",
+      "explanation": "range(6, 1, -2) 6'dan başlayıp 2'şer azalır ve 1'den büyük değerleri üretir: 6, 4, 2.",
+      "code": "# A\nfor i in range(50, 10, -5):\n    print(i)\n\n# B\nfor sayi in range(50, 0, -2):\n    print(sayi)\n\n# C\nfor sayi in range(6, 1, -2):\n    print(sayi)\n\n# D\nfor i in range(30, 0, -3):\n    print(i)"
+    },
+    {
+      "id": "alg-154",
+      "num": 154,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: for ve range()",
+      "question": "BOM mesajının yazdırılma koşulu hangisidir?",
+      "options": {
+        "A": "Sayı 3'e tam bölünüyorsa.",
+        "B": "Sayı 3'ten küçükse.",
+        "C": "Sayı çift ise.",
+        "D": "Sayı 100'e eşitse.",
+        "E": "Sayı tek ise."
+      },
+      "answer": "A",
+      "explanation": "i % 3 == 0 koşulu, i sayısının 3 ile bölümünden kalanın 0 olmasını yani 3'e tam bölünmesini kontrol eder.",
+      "code": "for i in range(1, 101):\n    if i % 3 == 0:\n        print(\"BOM\")\n    else:\n        print(i)"
+    },
+    {
+      "id": "alg-155",
+      "num": 155,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: for ve range()",
+      "question": "i değeri 5 olduğunda ne olur?",
+      "options": {
+        "A": "Yalnızca 5 yazdırılır.",
+        "B": "Döngü tamamen sona erer.",
+        "C": "i değeri 0 olur.",
+        "D": "Bom yazdırılır ve 5 yazdırılmadan bir sonraki tura geçilir.",
+        "E": "Bom yazdırılır, ardından 5 de yazdırılır."
+      },
+      "answer": "D",
+      "explanation": "5 % 5 == 0 True olduğu için \"Bom\" yazdırılır; hemen ardından continue çalıştığından print(i) atlanır ve 5 yazdırılmadan sonraki tura geçilir.",
+      "code": "for i in range(1, 100):\n    if i % 5 == 0:\n        print(\"Bom\")\n        continue\n    print(i)"
+    },
+    {
+      "id": "alg-156",
+      "num": 156,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: for ve range()",
+      "question": "continue kaldırılırsa i = 10 olan turda ekrana neler yazdırılır?",
+      "options": {
+        "A": "Sırasıyla Bom ve 10",
+        "B": "Yalnızca 10",
+        "C": "Sırasıyla 10 ve Bom",
+        "D": "Hiçbir şey yazdırılmaz.",
+        "E": "Yalnızca Bom"
+      },
+      "answer": "A",
+      "explanation": "continue olmazsa 10 % 5 == 0 bloğunda önce \"Bom\" yazdırılır, ardından if dışındaki print(i) de çalışarak 10 yazdırılır.",
+      "code": "for i in range(1, 100):\n    if i % 5 == 0:\n        print(\"Bom\")\n        continue\n    print(i)"
+    },
+    {
+      "id": "alg-157",
+      "num": 157,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: while, Sayaç, break ve Şifre Kontrolü",
+      "question": "Bu döngü hangi durumda sona erer?",
+      "options": {
+        "A": "Girilen şifre sistem şifresiyle eşleştiğinde.",
+        "B": "Beş giriş yapıldığında.",
+        "C": "İlk giriş yapıldığında.",
+        "D": "Üç yanlış giriş yapıldığında.",
+        "E": "Girilen şifre boş olmadığında."
+      },
+      "answer": "A",
+      "explanation": "Döngü girilenSifre != sistemSifre olduğu sürece döner; kullanıcı \"admin123\" girdiğinde koşul False olur ve döngü biter.",
+      "code": "sistemSifre = \"admin123\"\ngirilenSifre = \"\"\nwhile girilenSifre != sistemSifre:\n    girilenSifre = input(\"Şifre Girin \")"
+    },
+    {
+      "id": "alg-158",
+      "num": 158,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: while, Sayaç, break ve Şifre Kontrolü",
+      "question": "Program hangi durumda döngüden çıkar?",
+      "options": {
+        "A": "Doğru isim girildiğinde veya hak bittiğinde.",
+        "B": "Yalnızca hak 0 olduğunda.",
+        "C": "İlk yanlış isim girildiğinde.",
+        "D": "Hiçbir zaman.",
+        "E": "Yalnızca doğru isim girildiğinde."
+      },
+      "answer": "A",
+      "explanation": "Doğru isim girilirse break ile hemen çıkılır; yanlış girilmeye devam edilirse hak 0'a düştüğünde hak > 0 koşulu False olarak döngü sonlanır.",
+      "code": "isim = \"ahmet\"\ngirilenIsim = \"\"\nhak = 3\n\nwhile girilenIsim != isim and hak > 0:\n    girilenIsim = input(\"İsim Giriniz \")\n    hak -= 1\n    if girilenIsim == isim:\n        break"
+    },
+    {
+      "id": "alg-159",
+      "num": 159,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: while, Sayaç, break ve Şifre Kontrolü",
+      "question": "Kullanıcı ilk denemede doğru şifreyi girerse döngü kaç kez çalışır ve kalan hak kaçtır?",
+      "options": {
+        "A": "1 kez, 2 hak",
+        "B": "0 kez, 3 hak",
+        "C": "3 kez, 0 hak",
+        "D": "1 kez, 3 hak",
+        "E": "2 kez, 1 hak"
+      },
+      "answer": "A",
+      "explanation": "İlk turda şifre alınır, hak 3'ten 2'ye düşer; sonraki koşul kontrolünde girilenSifre == sistemSifre olduğu için döngü 1 kez çalışmış ve 2 hak kalmış olur.",
+      "code": "sistemSifre = \"admin123\"\ngirilenSifre = \"\"\nhak = 3\n\nwhile girilenSifre != sistemSifre:\n    girilenSifre = input(\"Şifre Girin \")\n    hak -= 1\n    if hak == 0:\n        break"
+    },
+    {
+      "id": "alg-160",
+      "num": 160,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: while, Sayaç, break ve Şifre Kontrolü",
+      "question": "Üç girişin tamamı hatalıysa hangi ifade doğrudur?",
+      "options": {
+        "A": "Sistem şifresi değişir.",
+        "B": "Döngü durmadan çalışır.",
+        "C": "hak 0 olur ve döngü break ile sonlanır.",
+        "D": "hak 3 olur.",
+        "E": "Dördüncü kez şifre istenir."
+      },
+      "answer": "C",
+      "explanation": "Her hatalı girişte hak 1 azalır (2, 1, 0). Üçüncü girişte hak == 0 koşulu sağlanır ve break komutu döngüyü sonlandırır.",
+      "code": "sistemSifre = \"admin123\"\ngirilenSifre = \"\"\nhak = 3\n\nwhile girilenSifre != sistemSifre:\n    girilenSifre = input(\"Şifre Girin \")\n    hak -= 1\n    if hak == 0:\n        break"
+    },
+    {
+      "id": "alg-161",
+      "num": 161,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: while, Sayaç, break ve Şifre Kontrolü",
+      "question": "İlk denemede yanlış, ikinci denemede doğru şifre girilirse hangi mesajlar sırasıyla yazdırılır?",
+      "options": {
+        "A": "Yalnızca Şifre Doğru",
+        "B": "Şifre Yanlış / Şifre Yanlış / Şifre Doğru",
+        "C": "Şifre Yanlış / Şifre Doğru",
+        "D": "Yalnızca Şifre Yanlış",
+        "E": "Şifre Doğru / Şifre Yanlış"
+      },
+      "answer": "C",
+      "explanation": "İlk turda else çalışıp \"Şifre Yanlış\" yazdırılır; ikinci turda if çalışıp \"Şifre Doğru\" yazdırılır ve break ile döngüden çıkılır.",
+      "code": "sifre = \"admin123\"\nfor hak in range(3):\n    girilenSifre = input(\"Şifre Girin \")\n    if girilenSifre == sifre:\n        print(\"Şifre Doğru\")\n        break\n    else:\n        print(\"Şifre Yanlış\")"
+    },
+    {
+      "id": "alg-162",
+      "num": 162,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: while, Sayaç, break ve Şifre Kontrolü",
+      "question": "Doğru şifre girildiğinde break kullanılmasının amacı nedir?",
+      "options": {
+        "A": "Karşılaştırmayı tersine çevirmek.",
+        "B": "Giriş sayacını sıfırlamak.",
+        "C": "Her zaman üç kez şifre istemek.",
+        "D": "Tüm programı kapatmak.",
+        "E": "Kalan denemeleri yapmadan döngüden çıkmak."
+      },
+      "answer": "E",
+      "explanation": "Doğru şifre bulunduktan sonra kalan haklar için tekrar şifre sormamak adına break ile döngü derhal sonlandırılır.",
+      "code": "sifre = \"admin123\"\nfor hak in range(3):\n    girilenSifre = input(\"Şifre Girin \")\n    if girilenSifre == sifre:\n        print(\"Şifre Doğru\")\n        break\n    else:\n        print(\"Şifre Yanlış\")"
+    },
+    {
+      "id": "alg-163",
+      "num": 163,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: while, Sayaç, break ve Şifre Kontrolü",
+      "question": "Üç girişin tamamı yanlış olduğunda girisDurumu değişkeninin son değeri ve son mesaj hangisidir?",
+      "options": {
+        "A": "False / Giriş Başarılı",
+        "B": "True / Giriş Başarısız",
+        "C": "False / Giriş Başarısız",
+        "D": "0 / Hatalı Giriş",
+        "E": "True / Giriş Başarılı"
+      },
+      "answer": "C",
+      "explanation": "Doğru isim hiç girilmediği için girisDurumu False kalır; döngü sonrası else bloğu çalışarak \"Giriş Başarısız\" yazdırılır.",
+      "code": "isim = \"ahmet\"\ngirilenIsim = \"\"\ngirisDurumu = False\n\nfor hak in range(3):\n    girilenIsim = input(\"İsim Giriniz \")\n    if girilenIsim == isim:\n        girisDurumu = True\n        break\n    else:\n        print(\"Hatalı Giriş\")\n\nif girisDurumu == True:\n    print(\"Giriş Başarılı\")\nelse:\n    print(\"Giriş Başarısız\")"
+    },
+    {
+      "id": "alg-164",
+      "num": 164,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: while, Sayaç, break ve Şifre Kontrolü",
+      "question": "girisDurumu değişkeninin görevi nedir?",
+      "options": {
+        "A": "Başarılı giriş yapılıp yapılmadığını döngü dışında da kontrol etmek.",
+        "B": "Girilen ismi saklamak.",
+        "C": "Döngünün başlangıç değerini belirlemek.",
+        "D": "Her denemede hakkı azaltmak.",
+        "E": "İsmi tam sayıya çevirmek."
+      },
+      "answer": "A",
+      "explanation": "girisDurumu bir bayrak (flag) değişkendir; döngü bittikten sonra girişin başarılı mı başarısız mı olduğunu anlamak için kullanılır.",
+      "code": "isim = \"ahmet\"\ngirilenIsim = \"\"\ngirisDurumu = False\n\nfor hak in range(3):\n    girilenIsim = input(\"İsim Giriniz \")\n    if girilenIsim == isim:\n        girisDurumu = True\n        break\n    else:\n        print(\"Hatalı Giriş\")\n\nif girisDurumu == True:\n    print(\"Giriş Başarılı\")\nelse:\n    print(\"Giriş Başarısız\")"
+    },
+    {
+      "id": "alg-165",
+      "num": 165,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: while, Sayaç, break ve Şifre Kontrolü",
+      "question": "Aşağıdaki değişikliklerden hangisi aynı bloke kontrolünü sağlar?",
+      "options": {
+        "A": "if tur == 0:",
+        "B": "if eslesmeDurumu == True:",
+        "C": "if sistemSifre == False:",
+        "D": "if not eslesmeDurumu:",
+        "E": "if eslesmeDurumu:"
+      },
+      "answer": "D",
+      "explanation": "if eslesmeDurumu == False: ifadesi Python'da if not eslesmeDurumu: ile birebir aynı mantıksal kontrolü yapar.",
+      "code": "sistemSifre = \"3434\"\neslesmeDurumu = False\n\nfor tur in range(3):\n    girilenSifre = input(\"Şifre Girin \")\n    if girilenSifre == sistemSifre:\n        print(\"Giriş Başarılı\")\n        eslesmeDurumu = True\n        break\n    else:\n        print(\"Hatalı Giriş\")\n\nif eslesmeDurumu == False:\n    print(\"Pin Kodu Bloke Oldu\")"
+    },
+    {
+      "id": "alg-166",
+      "num": 166,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: while, Sayaç, break ve Şifre Kontrolü",
+      "question": "Kullanıcı ikinci denemede doğru PIN kodunu girerse Pin Kodu Bloke Oldu mesajı yazdırılmaz. (Doğru/Yanlış)",
+      "options": {
+        "A": "Doğru",
+        "B": "Yanlış"
+      },
+      "answer": "A",
+      "explanation": "İkinci denemede doğru PIN girilince eslesmeDurumu = True yapılır ve break ile çıkılır; döngü sonrası eslesmeDurumu == False sağlanmadığı için bloke mesajı yazdırılmaz.",
+      "code": "sistemSifre = \"3434\"\neslesmeDurumu = False\n\nfor tur in range(3):\n    girilenSifre = input(\"Şifre Girin \")\n    if girilenSifre == sistemSifre:\n        print(\"Giriş Başarılı\")\n        eslesmeDurumu = True\n        break\n    else:\n        print(\"Hatalı Giriş\")\n\nif eslesmeDurumu == False:\n    print(\"Pin Kodu Bloke Oldu\")"
+    },
+    {
+      "id": "alg-167",
+      "num": 167,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Listeler ve İndeksleme",
+      "question": "İlk print komutunun çıktısı nedir?",
+      "options": {
+        "A": "Ece",
+        "B": "Gökçe",
+        "C": "1",
+        "D": "Şirin",
+        "E": "IndexError"
+      },
+      "answer": "B",
+      "explanation": "Python listelerinde indeksleme 0'dan başlar: ogrenciler[0] = \"Ece\", ogrenciler[1] = \"Gökçe\", ogrenciler[2] = \"Şirin\".",
+      "code": "ogrenciler = [\"Ece\", \"Gökçe\", \"Şirin\"]\nprint(ogrenciler[1])\nprint(ogrenciler[2])"
+    },
+    {
+      "id": "alg-168",
+      "num": 168,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Listeler ve İndeksleme",
+      "question": "A döngüsünün sonucunda ekrana ne yazılır?",
+      "options": {
+        "A": "Yiğit ve 0",
+        "B": "Yiğit ve Yiğit",
+        "C": "Kaan Ömür",
+        "D": "1 ve Yiğit",
+        "E": "Yiğit Kaan Ömür"
+      },
+      "answer": "E",
+      "explanation": "for i in ogrenciler: döngüsü listedeki tüm elemanları sırayla gezerek Yiğit, Kaan ve Ömür değerlerini yazdırır.",
+      "code": "ogrenciler = [\"Yiğit\", \"Kaan\", \"Ömür\"]\n\n# A\nfor i in ogrenciler:\n    print(i)\n\n# B\nfor i in range(len(ogrenciler)):\n    print(ogrenciler[i])"
+    },
+    {
+      "id": "alg-169",
+      "num": 169,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Listeler ve İndeksleme",
+      "question": "Kod çalıştırıldığında hangi çıktı oluşur?",
+      "options": {
+        "A": "Ömür üç kez",
+        "B": "IndexError",
+        "C": "Kaan üç kez",
+        "D": "2 üç kez",
+        "E": "Yiğit, Kaan, Ömür"
+      },
+      "answer": "A",
+      "explanation": "Döngü 3 kez çalışır ancak her turda sabit olarak ogrenciler[2] (\"Ömür\") yazdırıldığı için ekrana 3 kez \"Ömür\" çıkar.",
+      "code": "ogrenciler = [\"Yiğit\", \"Kaan\", \"Ömür\"]\n\nfor i in range(3):\n    print(ogrenciler[2])"
+    },
+    {
+      "id": "alg-170",
+      "num": 170,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Listeler ve İndeksleme",
+      "question": "Tüm liste elemanlarının sırasıyla yazdırılması için print satırı nasıl değiştirilmelidir?",
+      "options": {
+        "A": "print(ogrenciler[i])",
+        "B": "print(ogrenciler[0])",
+        "C": "print(len(ogrenciler))",
+        "D": "print(i)",
+        "E": "print(ogrenciler[3])"
+      },
+      "answer": "A",
+      "explanation": "Sabit 2 yerine döngü değişkeni i kullanılırsa (print(ogrenciler[i])) sırasıyla 0., 1. ve 2. indekslerdeki tüm elemanlar yazdırılır.",
+      "code": "ogrenciler = [\"Yiğit\", \"Kaan\", \"Ömür\"]\n\nfor i in range(3):\n    print(ogrenciler[2])"
+    },
+    {
+      "id": "alg-171",
+      "num": 171,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Listeler ve İndeksleme",
+      "question": "İlk for döngüsünde hangi öğrenci ekrana yazdırılmaz?",
+      "options": {
+        "A": "İrem",
+        "B": "Yağmur",
+        "C": "Mert",
+        "D": "Hepsi yazdırılır.",
+        "E": "Samet"
+      },
+      "answer": "A",
+      "explanation": "Liste 4 elemanlıdır (indeks 0..3). İlk döngü range(3) ile yalnızca 0, 1 ve 2. indeksleri yazdırdığı için 3. indeksteki \"İrem\" yazdırılmaz.",
+      "code": "ogrenciler = [\"Yağmur\", \"Mert\", \"Samet\", \"İrem\"]\n\nprint(ogrenciler[2])\n\nfor i in range(3):\n    print(ogrenciler[i])\n\nelemanSayisi = len(ogrenciler)\nfor i in range(elemanSayisi):\n    print(ogrenciler[i])"
+    },
+    {
+      "id": "alg-172",
+      "num": 172,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: Listeler ve İndeksleme",
+      "question": "Beş elemanlı ogrenciler = ['Yiğit', 'Kaan', 'Ömür', 'Semih', 'Muhammet'] listesinde print(ogrenciler[5]) çalıştırılırsa ne olur?",
+      "options": {
+        "A": "Muhammet yazdırılır.",
+        "B": "Boş satır yazdırılır.",
+        "C": "Semih yazdırılır.",
+        "D": "5 yazdırılır.",
+        "E": "IndexError oluşur."
+      },
+      "answer": "E",
+      "explanation": "5 elemanlı bir listenin geçerli indeksleri 0, 1, 2, 3, 4'tür. 5. indeks liste sınırlarının dışında olduğundan IndexError hatası oluşur."
+    },
+    {
+      "id": "alg-173",
+      "num": 173,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: String Üzerinde Döngüler",
+      "question": "Bu döngünün ilk ve son i değerleri nelerdir?",
+      "options": {
+        "A": "h ve l",
+        "B": "1 ve 5",
+        "C": "1 ve 4",
+        "D": "0 ve 4",
+        "E": "0 ve 5"
+      },
+      "answer": "D",
+      "explanation": "len(\"hazal\") = 5 olduğundan range(5) ifadesi 0, 1, 2, 3, 4 değerlerini üretir; ilk değer 0, son değer 4'tür.",
+      "code": "isim = \"hazal\"\nfor i in range(len(isim)):\n    print(isim[i])"
+    },
+    {
+      "id": "alg-174",
+      "num": 174,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: String Üzerinde Döngüler",
+      "question": "len(isim) ve isim[2] ifadelerinin değerleri sırasıyla nedir?",
+      "options": {
+        "A": "5 ve 'a'",
+        "B": "4 ve 'z'",
+        "C": "5 ve 'z'",
+        "D": "4 ve 'a'",
+        "E": "6 ve 'l'"
+      },
+      "answer": "C",
+      "explanation": "\"hazal\" 5 karakterlidir (len(isim) = 5). İndeksler 0:'h', 1:'a', 2:'z' olduğundan isim[2] değeri 'z' olur.",
+      "code": "isim = \"hazal\"\nfor i in range(len(isim)):\n    print(isim[i])"
+    },
+    {
+      "id": "alg-175",
+      "num": 175,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: String Üzerinde Döngüler",
+      "question": "Kullanıcı Hazal Hoca girerse, her satırda bir karakter olacak şekilde hangi karakterler yazdırılır?",
+      "options": {
+        "A": "H, a, z, a, l, H, o, c, a",
+        "B": "H, a, z, a",
+        "C": "H, a, z, a, l",
+        "D": "H, o, c, a",
+        "E": "Boşluk karakteri"
+      },
+      "answer": "C",
+      "explanation": "H, a, z, a, l karakterleri sırayla yazdırılır; 5. indekste boşluk karakteri (\" \") geldiğinde break çalışır ve döngü durur.",
+      "code": "metin = input(\"Bir Metin Girin \")\nfor i in range(len(metin)):\n    if metin[i] == \" \":\n        break\n    print(metin[i])"
+    },
+    {
+      "id": "alg-176",
+      "num": 176,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: String Üzerinde Döngüler",
+      "question": "Kodun çalışma amacı hangisidir?",
+      "options": {
+        "A": "Metnin son kelimesini yazdırmak.",
+        "B": "Metnin tamamını büyük harfe çevirmek.",
+        "C": "Yalnızca boşlukları yazdırmak.",
+        "D": "İlk boşluğa kadar karakterleri yazdırmak.",
+        "E": "Metindeki boşlukları saymak."
+      },
+      "answer": "D",
+      "explanation": "Boşluk karakteriyle karşılaşıldığında break ile döngüden çıkıldığı için kod metnin ilk boşluğuna kadar olan karakterleri yazdırır.",
+      "code": "metin = input(\"Bir Metin Girin \")\nfor i in range(len(metin)):\n    if metin[i] == \" \":\n        break\n    print(metin[i])"
+    },
+    {
+      "id": "alg-177",
+      "num": 177,
+      "course": "algoritma",
+      "topic": "Final Defteri · Uygulamalı: String Üzerinde Döngüler",
+      "question": "Aşağıdaki ifadelerden hangisi yanlıştır?",
+      "options": {
+        "A": "Sayaç başlangıçta 0'dır.",
+        "B": "Her boşluk bulunduğunda sayaç 1 artar.",
+        "C": "Sonuç döngü bittikten sonra yazdırılır.",
+        "D": "Metnin her karakteri kontrol edilir.",
+        "E": "İlk boşluk bulunduğunda döngü sona erer."
+      },
+      "answer": "E",
+      "explanation": "Kodda break bulunmadığı için ilk boşluk bulunduğunda döngü sona ermez; sayaç 1 artırılır ve metnin sonuna kadar tüm karakterler kontrol edilir.",
+      "code": "boslukSayisi = 0\nmetin = input(\"Bir Metin Girin \")\n\nfor i in range(len(metin)):\n    if metin[i] == \" \":\n        boslukSayisi += 1\n\nprint(f\"Bu metinde {boslukSayisi} adet boşluk vardır\")"
     },
     {
       "id": "net-1",

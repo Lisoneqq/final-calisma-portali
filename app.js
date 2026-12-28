@@ -371,7 +371,25 @@
 
     document.getElementById("quizQuestionText").textContent = `${q.num}. ${q.question}`;
 
-    const optsHtml = ["A", "B", "C", "D"]
+    const codeBox = document.getElementById("quizCodeBox");
+    if (codeBox) {
+      if (q.code) {
+        codeBox.style.display = "block";
+        codeBox.innerHTML = `
+          <div class="code-block-wrap" style="margin-top:0; margin-bottom:16px">
+            <div class="code-block-head">
+              <span>Python Kodu</span>
+              <button class="btn btn-sm" onclick="copyCodeBlock(this)">Kopyala</button>
+            </div>
+            <pre class="code-block">${escapeHtml(q.code)}</pre>
+          </div>`;
+      } else {
+        codeBox.style.display = "none";
+        codeBox.innerHTML = "";
+      }
+    }
+
+    const optsHtml = ["A", "B", "C", "D", "E"]
       .filter((k) => q.options[k] !== undefined)
       .map((letter) => {
         let cls = "opt-btn";
@@ -430,6 +448,7 @@
   window.selectOption = function (letter) {
     if (!activeQuiz || activeQuiz.finished) return;
     const q = activeQuiz.questions[activeQuiz.index];
+    if (q.options[letter] === undefined) return;
     if (activeQuiz.mode === "learn" && activeQuiz.choices[q.id]) return;
 
     activeQuiz.choices[q.id] = letter;
@@ -522,11 +541,12 @@
   window.saveQuestionToNotes = function () {
     if (!activeQuiz) return;
     const q = activeQuiz.questions[activeQuiz.index];
+    const codePart = q.code ? `\nKod:\n${q.code}\n` : "";
     state.notes.unshift({
       id: "note-" + Date.now(),
       course: q.course,
       title: `Soru Notu (${q.topic})`,
-      body: `Soru: ${q.question}\nDoğru Cevap: ${q.answer}) ${q.options[q.answer]}\nAçıklama: ${q.explanation}`,
+      body: `Soru: ${q.question}${codePart}\nDoğru Cevap: ${q.answer}) ${q.options[q.answer]}\nAçıklama: ${q.explanation}`,
       pinned: false,
       date: new Date().toLocaleDateString("tr-TR")
     });
@@ -762,8 +782,8 @@
     if (currentView !== "quiz" || !activeQuiz) return;
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
     const key = e.key.toUpperCase();
-    if (["A", "B", "C", "D"].includes(key)) selectOption(key);
-    if (["1", "2", "3", "4"].includes(key)) selectOption(["A", "B", "C", "D"][parseInt(key, 10) - 1]);
+    if (["A", "B", "C", "D", "E"].includes(key)) selectOption(key);
+    if (["1", "2", "3", "4", "5"].includes(key)) selectOption(["A", "B", "C", "D", "E"][parseInt(key, 10) - 1]);
     if (e.key === "ArrowRight") nextOrFinishQuestion();
     if (e.key === "ArrowLeft") prevQuestion();
   });
