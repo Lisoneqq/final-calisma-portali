@@ -25,6 +25,7 @@
         <button class="nav-btn active" data-nav="home" onclick="switchView('home')">🏠 Genel Bakış</button>
         <button class="nav-btn" data-nav="summaries" onclick="switchView('summaries')">📖 Konu Özetleri</button>
         <button class="nav-btn" data-nav="quiz" onclick="switchView('quiz')">✍️ Test & Sınav</button>
+        <button class="nav-btn" data-nav="uygulama" onclick="switchView('uygulama')">🛠️ Devre Uygulamaları</button>
         <button class="nav-btn" data-nav="notes" onclick="switchView('notes')">📝 Notlar & Kartlar</button>
         <button class="nav-btn" data-nav="lab" onclick="switchView('lab')">⚡ Devre Lab</button>
       </nav>
@@ -173,6 +174,30 @@
       </div>
     </section>
 
+    <!-- DEVRE UYGULAMALARI (ÇÖZÜMSÜZ AÇIK UÇLU SORULAR) -->
+    <section id="view-uygulama" class="view-section">
+      <div class="uyg-hero">
+        <div>
+          <h1>🛠️ Devreler ve Elektronik · Uygulama Soruları</h1>
+          <p>Hafta 9–13 PowerPoint sunularındaki tüm uygulama kısımları, şıksız ve çözümsüz açık uçlu çalışma soruları olarak burada. Kendi çözümünü çalışma alanına not alabilir ve tamamladıklarını işaretleyebilirsin.</p>
+        </div>
+        <div class="btn-row" style="align-items:center">
+          <span class="badge badge-devre" id="uygProgressBadge">0 / 62 tamamlandı</span>
+          <button class="btn btn-sm" onclick="resetUygProgress()">İşaretleri Sıfırla</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-group" id="uygWeekPills"></div>
+        <div class="btn-row" style="align-items:center; flex-wrap:wrap">
+          <button class="pill" id="uygOnlyPendingBtn" onclick="toggleUygOnlyPending()">Sadece Tamamlanmayanlar</button>
+          <input type="search" id="uygSearch" class="search-input" placeholder="Uygulamalarda ara (ör. hastane, köprü, NAND, 12 V)..." />
+        </div>
+      </div>
+
+      <div id="uygulamaContainer" class="uyg-list"></div>
+    </section>
+
     <!-- NOTES & FLASHCARDS -->
     <section id="view-notes" class="view-section">
       <div class="filter-bar">
@@ -267,13 +292,16 @@
 
   <nav class="mobile-nav">
     <button class="m-nav-btn active" data-nav="home" onclick="switchView('home')">
-      <span class="m-ico">🏠</span><span>Özet Ekran</span>
+      <span class="m-ico">🏠</span><span>Özet</span>
     </button>
     <button class="m-nav-btn" data-nav="summaries" onclick="switchView('summaries')">
       <span class="m-ico">📖</span><span>Özetler</span>
     </button>
     <button class="m-nav-btn" data-nav="quiz" onclick="switchView('quiz')">
       <span class="m-ico">✍️</span><span>Testler</span>
+    </button>
+    <button class="m-nav-btn" data-nav="uygulama" onclick="switchView('uygulama')">
+      <span class="m-ico">🛠️</span><span>Uygulama</span>
     </button>
     <button class="m-nav-btn" data-nav="notes" onclick="switchView('notes')">
       <span class="m-ico">📝</span><span>Notlar</span>
@@ -286,6 +314,7 @@
   <div id="toast" class="toast"></div>
 
   <script src="data.js"></script>
+  <script src="uygulama-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 (function () {
   const DATA = window.STUDY_DATA;
+  const UYG = window.DEVRE_UYGULAMALAR || { weeks: [], items: [], renderSvg: () => "" };
   const STORAGE_KEY = "final_calisma_portali_v1";
 
   const DEFAULT_NOTES = [
@@ -37,7 +38,9 @@
           theme: "dark",
           answered: {}, // qid -> { correct: bool, lastChoice: 'A' }
           favorites: [],
-          notes: DEFAULT_NOTES
+          notes: DEFAULT_NOTES,
+          completedUygulama: [],
+          uygulamaNotes: {}
         };
       }
       const parsed = JSON.parse(raw);
@@ -45,10 +48,19 @@
         theme: parsed.theme || "dark",
         answered: parsed.answered || {},
         favorites: parsed.favorites || [],
-        notes: Array.isArray(parsed.notes) ? parsed.notes : DEFAULT_NOTES
+        notes: Array.isArray(parsed.notes) ? parsed.notes : DEFAULT_NOTES,
+        completedUygulama: Array.isArray(parsed.completedUygulama) ? parsed.completedUygulama : [],
+        uygulamaNotes: parsed.uygulamaNotes && typeof parsed.uygulamaNotes === "object" ? parsed.uygulamaNotes : {}
       };
     } catch (e) {
-      return { theme: "dark", answered: {}, favorites: [], notes: DEFAULT_NOTES };
+      return {
+        theme: "dark",
+        answered: {},
+        favorites: [],
+        notes: DEFAULT_NOTES,
+        completedUygulama: [],
+        uygulamaNotes: {}
+      };
     }
   }
 
@@ -112,6 +124,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (view === "home") renderDashboard();
     if (view === "summaries") renderSummaries();
+    if (view === "uygulama") renderUygulamalar();
     if (view === "notes") renderNotesAndCards();
   };
 
@@ -156,6 +169,11 @@
             <button class="btn btn-primary" onclick="quickStartQuiz('${c.id}', 20)">⚡ 20 Soru Çöz</button>
             <button class="btn" onclick="quickStartQuiz('${c.id}', 999)">📋 Tüm Sorular (${cQs.length})</button>
             <button class="btn" onclick="openCourseSummary('${c.id}')">📖 Konu Özeti</button>
+            ${
+              c.id === "devre" && UYG.items.length
+                ? `<button class="btn btn-devre" onclick="switchView('uygulama')">🛠️ Uygulama Soruları (${UYG.items.length})</button>`
+                : ""
+            }
           </div>
         </div>`;
       })
@@ -678,7 +696,9 @@
             theme: parsed.theme || state.theme,
             answered: parsed.answered || {},
             favorites: parsed.favorites || [],
-            notes: Array.isArray(parsed.notes) ? parsed.notes : state.notes
+            notes: Array.isArray(parsed.notes) ? parsed.notes : state.notes,
+            completedUygulama: Array.isArray(parsed.completedUygulama) ? parsed.completedUygulama : state.completedUygulama,
+            uygulamaNotes: parsed.uygulamaNotes && typeof parsed.uygulamaNotes === "object" ? parsed.uygulamaNotes : state.uygulamaNotes
           };
           saveState();
           applyTheme();
@@ -777,6 +797,294 @@
     }
   };
 
+  // Devre Uygulamaları (Çözümsüz Açık Uçlu Çalışma Soruları)
+  let uygWeekFilter = "all";
+  let uygOnlyPending = false;
+  let openScratchpads = {};
+
+  function getWeekLabel(weekId) {
+    const w = UYG.weeks.find((x) => x.id === weekId);
+    return w ? w.label : weekId;
+  }
+
+  function renderUygulamalar() {
+    const total = UYG.items.length;
+    const doneCount = UYG.items.filter((it) => state.completedUygulama.includes(it.id)).length;
+    const progBadge = document.getElementById("uygProgressBadge");
+    if (progBadge) {
+      progBadge.textContent = `${doneCount} / ${total} tamamlandı`;
+    }
+
+    const pendingBtn = document.getElementById("uygOnlyPendingBtn");
+    if (pendingBtn) {
+      pendingBtn.classList.toggle("active", uygOnlyPending);
+    }
+
+    const bossCount = UYG.items.filter((it) => it.boss).length;
+    const pills = document.getElementById("uygWeekPills");
+    if (pills) {
+      const opts = [
+        { id: "all", label: `Tümü (${total})` },
+        ...UYG.weeks.map((w) => ({ id: w.id, label: `${w.short} (${w.count})` })),
+        { id: "boss", label: `👾 Bölüm Sonu (${bossCount})` }
+      ];
+      pills.innerHTML = opts
+        .map(
+          (o) =>
+            `<button class="pill ${uygWeekFilter === o.id ? "active" : ""}" onclick="setUygWeekFilter('${o.id}')">${escapeHtml(o.label)}</button>`
+        )
+        .join("");
+    }
+
+    const searchInput = document.getElementById("uygSearch");
+    const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+
+    const filtered = UYG.items.filter((it) => {
+      if (uygWeekFilter === "boss" && !it.boss) return false;
+      if (uygWeekFilter !== "all" && uygWeekFilter !== "boss" && it.week !== uygWeekFilter) return false;
+      if (uygOnlyPending && state.completedUygulama.includes(it.id)) return false;
+      if (query) {
+        const hay = [
+          it.label,
+          it.title,
+          it.prompt || "",
+          it.formulaHtml ? it.formulaHtml.replace(/<[^>]+>/g, "") : "",
+          (it.inputs || []).join(" "),
+          (it.tasks || []).join(" "),
+          getWeekLabel(it.week)
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
+    const container = document.getElementById("uygulamaContainer");
+    if (!container) return;
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="summary-card"><p style="color:var(--text-muted)">Bu filtrede görüntülenecek uygulama sorusu bulunamadı.</p></div>`;
+      return;
+    }
+
+    container.innerHTML = filtered
+      .map((it) => {
+        const isDone = state.completedUygulama.includes(it.id);
+        const isPadOpen = Boolean(openScratchpads[it.id]);
+        const myNote = state.uygulamaNotes[it.id] || "";
+        const cardCls = `uyg-card${isDone ? " completed" : ""}${it.boss ? " boss" : ""}`;
+
+        const promptHtml = it.prompt ? `<div class="uyg-prompt">${formatRichText(it.prompt)}</div>` : "";
+        const formulaHtml = it.formulaHtml ? `<div class="formula-box">${it.formulaHtml}</div>` : "";
+        const inputsHtml =
+          it.inputs && it.inputs.length
+            ? `<div class="input-chips">${it.inputs.map((inp) => `<span class="input-chip">${escapeHtml(inp)}</span>`).join("")}</div>`
+            : "";
+        const svgHtml = it.svgKey ? `<div class="circuit-svg-box">${UYG.renderSvg(it.svgKey)}</div>` : "";
+
+        const varTableHtml =
+          it.varTable && it.varTable.length
+            ? `<div class="uyg-table-wrap">
+                <table class="uyg-table">
+                  <thead>
+                    <tr>
+                      <th>Değişken</th>
+                      <th>Açıklama</th>
+                      <th>1 Durumu</th>
+                      <th>0 Durumu</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${it.varTable
+                      .map(
+                        (row) =>
+                          `<tr><td><strong>${escapeHtml(row[0])}</strong></td><td>${escapeHtml(row[1])}</td><td>${escapeHtml(row[2])}</td><td>${escapeHtml(row[3])}</td></tr>`
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>`
+            : "";
+
+        const truthTableHtml = it.truthTable
+          ? `<div class="uyg-table-wrap">
+              <table class="uyg-table truth-table">
+                <thead>
+                  <tr>${it.truthTable.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+                </thead>
+                <tbody>
+                  ${it.truthTable.rows
+                    .map(
+                      (row) =>
+                        `<tr>${row
+                          .map((cell) =>
+                            cell === "" ? `<td class="blank-cell">……</td>` : `<td>${escapeHtml(cell)}</td>`
+                          )
+                          .join("")}</tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>`
+          : "";
+
+        const tasksHtml =
+          it.tasks && it.tasks.length
+            ? `<div class="uyg-tasks">
+                <div class="uyg-tasks-title">İstenenler</div>
+                <ul>${it.tasks.map((t) => `<li>${formatRichText(t)}</li>`).join("")}</ul>
+              </div>`
+            : "";
+
+        return `
+        <article class="${cardCls}" id="${escapeHtml(it.id)}">
+          <div class="uyg-head">
+            <div>
+              <div class="uyg-badges">
+                <span class="badge badge-devre">${escapeHtml(getWeekLabel(it.week))}</span>
+                <span class="badge">${escapeHtml(it.label)}</span>
+                ${it.boss ? `<span class="badge badge-boss">👾 Bölüm Sonu Canavarı</span>` : ""}
+                ${isDone ? `<span class="badge badge-done">✅ Tamamlandı</span>` : ""}
+              </div>
+              <h3>${escapeHtml(it.title)}</h3>
+            </div>
+            <button class="btn btn-sm ${isDone ? "" : "btn-devre"}" onclick="toggleUygComplete('${escapeHtml(it.id)}')">
+              ${isDone ? "↩ Geri Al" : "✓ Çözdüm / Tamamlandı"}
+            </button>
+          </div>
+
+          ${promptHtml}
+          ${formulaHtml}
+          ${inputsHtml}
+          ${svgHtml}
+          ${varTableHtml}
+          ${truthTableHtml}
+          ${tasksHtml}
+
+          <div class="uyg-actions">
+            <div class="btn-row">
+              <button class="btn btn-sm" onclick="toggleUygScratchpad('${escapeHtml(it.id)}')">
+                ${isPadOpen ? "🙈 Çalışma Alanını Gizle" : myNote ? "✏️ Çalışma Notumu Aç (Dolu)" : "✏️ Çözüm Çalışma Alanı"}
+              </button>
+              <button class="btn btn-sm" onclick="switchView('lab')">⚡ Devre Lab'da Dene</button>
+            </div>
+            <span style="font-size:0.76rem; color:var(--text-muted)">Çözümsüz açık uçlu uygulama</span>
+          </div>
+
+          <div class="uyg-scratchpad ${isPadOpen ? "open" : ""}" id="pad-${escapeHtml(it.id)}">
+            <label class="field-label" for="ta-${escapeHtml(it.id)}">Kendi Çözüm / Taslak Notun (otomatik tarayıcıya kaydedilir)</label>
+            <textarea id="ta-${escapeHtml(it.id)}" class="textarea-input" placeholder="Adım adım kendi çözümünü veya bulduğun sonucu buraya yaz..." oninput="saveUygScratchNote('${escapeHtml(it.id)}', this.value)">${escapeHtml(myNote)}</textarea>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-primary" onclick="copyUygToPersonalNotes('${escapeHtml(it.id)}')">📝 Notlarıma Kopyala</button>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+  }
+
+  window.setUygWeekFilter = function (weekId) {
+    uygWeekFilter = weekId;
+    renderUygulamalar();
+  };
+
+  window.toggleUygOnlyPending = function () {
+    uygOnlyPending = !uygOnlyPending;
+    renderUygulamalar();
+  };
+
+  window.toggleUygComplete = function (id) {
+    const idx = state.completedUygulama.indexOf(id);
+    if (idx >= 0) {
+      state.completedUygulama.splice(idx, 1);
+      showToast("Tamamlandı işareti kaldırıldı");
+    } else {
+      state.completedUygulama.push(id);
+      showToast("Tebrikler! Uygulama tamamlandı ✓");
+    }
+    saveState();
+    renderUygulamalar();
+  };
+
+  window.toggleUygScratchpad = function (id) {
+    openScratchpads[id] = !openScratchpads[id];
+    const pad = document.getElementById("pad-" + id);
+    if (pad) {
+      pad.classList.toggle("open", openScratchpads[id]);
+      if (openScratchpads[id]) {
+        const ta = document.getElementById("ta-" + id);
+        if (ta) ta.focus();
+      }
+    } else {
+      renderUygulamalar();
+    }
+  };
+
+  window.saveUygScratchNote = function (id, value) {
+    if (!state.uygulamaNotes || typeof state.uygulamaNotes !== "object") {
+      state.uygulamaNotes = {};
+    }
+    if (value && value.trim()) {
+      state.uygulamaNotes[id] = value;
+    } else {
+      delete state.uygulamaNotes[id];
+    }
+    saveState();
+  };
+
+  function formulaHtmlToPlainText(html) {
+    if (!html) return "";
+    // Convert <span class="ov...">inner</span> from innermost to outermost into (inner)'
+    let s = html;
+    let prev;
+    const re = /<span\s+class="ov[^"]*">((?:(?!<span\s).)*?)<\/span>/g;
+    do {
+      prev = s;
+      s = s.replace(re, (_, inner) => {
+        const trimmed = inner.trim();
+        return /^[\[(].*[\])]$/.test(trimmed) || /^[A-Z]$/.test(trimmed)
+          ? `${trimmed}'`
+          : `(${trimmed})'`;
+      });
+    } while (s !== prev);
+    return s.replace(/<[^>]+>/g, "");
+  }
+
+  window.copyUygToPersonalNotes = function (id) {
+    const it = UYG.items.find((x) => x.id === id);
+    if (!it) return;
+    const myNote = (state.uygulamaNotes && state.uygulamaNotes[id]) || "";
+    const parts = [];
+    if (it.prompt) parts.push(`Soru: ${it.prompt}`);
+    if (it.formulaHtml) parts.push(`İfade: ${formulaHtmlToPlainText(it.formulaHtml)}`);
+    if (it.inputs && it.inputs.length) parts.push(`Girişler: ${it.inputs.join(", ")}`);
+    if (it.tasks && it.tasks.length) parts.push(`İstenenler:\n- ${it.tasks.join("\n- ")}`);
+    if (myNote.trim()) {
+      parts.push(`\nKendi Çözüm Notum:\n${myNote.trim()}`);
+    } else {
+      parts.push("\nKendi Çözüm Notum: (Henüz eklenmedi)");
+    }
+    state.notes.unshift({
+      id: "note-" + Date.now(),
+      course: "devre",
+      title: `${getWeekLabel(it.week)} · ${it.label} (${it.title})`,
+      body: parts.join("\n"),
+      pinned: false,
+      date: new Date().toLocaleDateString("tr-TR")
+    });
+    saveState();
+    showToast("Soru ve taslak notun Notlarıma kopyalandı 📝");
+  };
+
+  window.resetUygProgress = function () {
+    if (!confirm("Uygulama sorularındaki 'tamamlandı' işaretlerini sıfırlamak istediğinize emin misiniz? (Yazdığınız taslak notlar silinmez)")) return;
+    state.completedUygulama = [];
+    saveState();
+    renderUygulamalar();
+    showToast("Tamamlandı işaretleri sıfırlandı");
+  };
+
   // Keyboard support in Quiz
   document.addEventListener("keydown", (e) => {
     if (currentView !== "quiz" || !activeQuiz) return;
@@ -796,6 +1104,8 @@
       applyTheme();
     });
     document.getElementById("summarySearch").addEventListener("input", renderSummaries);
+    const uygSearchEl = document.getElementById("uygSearch");
+    if (uygSearchEl) uygSearchEl.addEventListener("input", renderUygulamalar);
     document.getElementById("quizCourseSelect").addEventListener("change", populateTopicSelect);
 
     populateTopicSelect();

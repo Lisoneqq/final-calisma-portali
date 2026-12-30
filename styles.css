@@ -189,8 +189,8 @@ body {
   backdrop-filter: blur(16px);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(6, 1fr);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 860px) {
@@ -207,9 +207,9 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 6px 2px;
+  padding: 6px 1px;
   border-radius: 10px;
-  font-size: 0.7rem;
+  font-size: 0.64rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -977,4 +977,310 @@ pre.code-block {
 
 .toast.show {
   opacity: 1;
+}
+
+/* Devre Uygulamaları (Çözümsüz Açık Uçlu) */
+.btn-devre {
+  background: var(--devre-soft);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: var(--devre);
+}
+
+.btn-devre:hover {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: var(--devre);
+}
+
+.uyg-hero {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(99, 102, 241, 0.12));
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.uyg-hero h1 {
+  font-size: 1.28rem;
+  margin-bottom: 5px;
+}
+
+.uyg-hero p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 720px;
+}
+
+.uyg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.uyg-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--devre);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.18s ease, opacity 0.18s ease;
+}
+
+.uyg-card.completed {
+  border-left-color: var(--success);
+  opacity: 0.92;
+}
+
+.uyg-card.boss {
+  border-left-color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.38);
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.06), var(--bg-card) 120px);
+}
+
+.uyg-card.boss.completed {
+  border-left-color: var(--success);
+}
+
+.uyg-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.uyg-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.badge-devre {
+  background: var(--devre-soft);
+  color: var(--devre);
+}
+
+[data-theme="dark"] .badge-devre {
+  color: #fcd34d;
+}
+
+.badge-boss {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+[data-theme="dark"] .badge-boss {
+  color: #fca5a5;
+}
+
+.badge-done {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+[data-theme="dark"] .badge-done {
+  color: #6ee7b7;
+}
+
+.uyg-head h3 {
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.uyg-prompt {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  white-space: pre-line;
+  margin-bottom: 14px;
+}
+
+.formula-box {
+  margin: 12px 0 14px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  text-align: center;
+  font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.18rem, 2.6vw, 1.52rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  overflow-x: auto;
+  color: var(--text);
+}
+
+.formula-box .ov {
+  display: inline-block;
+  border-top: 2px solid currentColor;
+  padding-top: 1px;
+  line-height: 1.15;
+}
+
+.formula-box .ov-outer {
+  padding-top: 5px;
+  border-top-width: 2.2px;
+}
+
+.input-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  justify-content: center;
+}
+
+.input-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ag-soft);
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  color: var(--ag);
+  font-weight: 800;
+  font-size: 0.86rem;
+  font-family: Consolas, Monaco, "Courier New", monospace;
+}
+
+[data-theme="dark"] .input-chip {
+  color: #7dd3fc;
+}
+
+.circuit-svg-box {
+  margin: 12px 0 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+}
+
+.circuit-svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+}
+
+.uyg-table-wrap {
+  margin: 10px 0 14px;
+  overflow-x: auto;
+}
+
+.uyg-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-elev);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.uyg-table th,
+.uyg-table td {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.uyg-table th {
+  background: var(--primary-soft);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.truth-table {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.truth-table th,
+.truth-table td {
+  text-align: center;
+  font-family: Consolas, Monaco, "Courier New", monospace;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.truth-table td.blank-cell {
+  background: var(--devre-soft);
+  color: var(--devre);
+  border: 1.5px dashed rgba(245, 158, 11, 0.7);
+  min-width: 68px;
+}
+
+.uyg-tasks {
+  margin-top: 10px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+}
+
+.uyg-tasks-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--devre);
+  margin-bottom: 6px;
+}
+
+.uyg-tasks ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.uyg-tasks li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.9rem;
+}
+
+.uyg-tasks li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--devre);
+  font-weight: 800;
+}
+
+.uyg-actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.uyg-scratchpad {
+  display: none;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+}
+
+.uyg-scratchpad.open {
+  display: block;
+}
+
+.uyg-scratchpad textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 96px;
+  margin-bottom: 10px;
 }
