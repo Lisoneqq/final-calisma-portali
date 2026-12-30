@@ -2,6 +2,7 @@
   const DATA = window.STUDY_DATA;
   const UYG = window.DEVRE_UYGULAMALAR || { weeks: [], items: [], renderSvg: () => "" };
   const STORAGE_KEY = "final_calisma_portali_v1";
+  const THEME_VERSION = "rose-gray-v1";
 
   const DEFAULT_NOTES = [
     {
@@ -35,7 +36,8 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
         return {
-          theme: "dark",
+          theme: "light",
+          themeVersion: THEME_VERSION,
           answered: {}, // qid -> { correct: bool, lastChoice: 'A' }
           favorites: [],
           notes: DEFAULT_NOTES,
@@ -44,8 +46,10 @@
         };
       }
       const parsed = JSON.parse(raw);
+      const isNewTheme = parsed.themeVersion !== THEME_VERSION;
       return {
-        theme: parsed.theme || "dark",
+        theme: isNewTheme ? "light" : (parsed.theme || "light"),
+        themeVersion: THEME_VERSION,
         answered: parsed.answered || {},
         favorites: parsed.favorites || [],
         notes: Array.isArray(parsed.notes) ? parsed.notes : DEFAULT_NOTES,
@@ -54,7 +58,8 @@
       };
     } catch (e) {
       return {
-        theme: "dark",
+        theme: "light",
+        themeVersion: THEME_VERSION,
         answered: {},
         favorites: [],
         notes: DEFAULT_NOTES,
@@ -101,7 +106,7 @@
 
   function courseColor(cid) {
     const c = DATA.courses.find((x) => x.id === cid);
-    return c ? c.color : "#6366f1";
+    return c ? c.color : "#b5657d";
   }
 
   // Theme
@@ -109,6 +114,8 @@
     document.documentElement.setAttribute("data-theme", state.theme);
     const btn = document.getElementById("themeToggle");
     if (btn) btn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#1c1a1d" : "#f2f2f4");
   }
 
   // Navigation
@@ -694,6 +701,7 @@
         if (parsed && typeof parsed === "object") {
           state = {
             theme: parsed.theme || state.theme,
+            themeVersion: parsed.themeVersion || state.themeVersion,
             answered: parsed.answered || {},
             favorites: parsed.favorites || [],
             notes: Array.isArray(parsed.notes) ? parsed.notes : state.notes,

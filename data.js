@@ -6,7 +6,7 @@ window.STUDY_DATA = {
       "subtitle": "Python En Baştan + Final Çalışma Defteri (Teorik & Uygulamalı): Değişkenler, Operatörler, if-elif-else, for/while, match-case, Listeler & Metotlar",
       "instructor": "Öğr. Gör. Hazal Sedef Erik · Tam Kapsam",
       "badge": "177 Soru · Sıfırdan İleriye",
-      "color": "#6366f1",
+      "color": "#b5657d",
       "icon": "code",
       "questionCount": 177
     },
@@ -16,7 +16,7 @@ window.STUDY_DATA = {
       "subtitle": "Topolojiler, Donanım, Kablolama, Güvenlik, OSI/TCP-IP, Bulut ve IP/Alt Ağ",
       "instructor": "200 Final Çalışma Sorusu Tam Kapsam",
       "badge": "200 Orijinal Soru",
-      "color": "#0ea5e9",
+      "color": "#7c8b99",
       "icon": "network",
       "questionCount": 200
     },
@@ -26,7 +26,7 @@ window.STUDY_DATA = {
       "subtitle": "Hafta 9–13 · Paralel & Karma Devreler, Lojik Kapılar (AND, OR, NOT) ve Uygulamalar",
       "instructor": "Öğr. Gör. Kürşad Karagöl",
       "badge": "43 Soru · Simülatörlü",
-      "color": "#f59e0b",
+      "color": "#c97b92",
       "icon": "cpu",
       "questionCount": 43
     }
